@@ -4,7 +4,8 @@
 Bot Management commands are native commands independent from the plugin API.
 
 ### General
-- `reload`: Reloads the bot configuration. Can only be used by mod and botmaster role.
+- `reload`: Reloads the bot configuration from file. Can only be used by mod and botmaster role.
+- `version`: Prints the current running bot version. Can only be used by mod and botmaster role.
 
 ### Blacklist
 Users on Blacklist can't use any bot provided features.
