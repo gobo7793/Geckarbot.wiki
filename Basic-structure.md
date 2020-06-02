@@ -1,0 +1,6 @@
+- Basic management native in bot
+- Base plugin class with register, config object and read/write config
+- For future: subdirs for plugins
+- Plugin API calls register, read/write config
+- Config API for reading/writing config
+- All config data (incl. .env data) in json
