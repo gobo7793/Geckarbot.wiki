@@ -22,3 +22,25 @@ Users on Greylist can't use the setted commands or bot provided games.
 - `greylist del`: Removes a user or games from the greylist. If no game is given, all supported games will be removed from the greylist for the user.
   - `greylist del <user> [game]`: Removes the given game or all games from users greylist. Can only be used by mod and botmaster role.
   - `greylist del [game]`: Removes the given game or all games from the greylist of the user who used the command.
+
+## Misc Plugin
+Provides miscellaneous commands.
+- `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
+
+### DSC
+Provides management and information commands for DSC
+- `dsc`: Base command, if no subcommand invoked, `dsc info` will be executed.
+- `dsc info`: Returns base infos about current/next DSC. Displays host and registration file link, on voting phase also the Youtube playlist link. If phase ending date is in past, no date will be displayed.
+- `dsc rules`: Returns the link to the DSC rules file.
+- `dsc set host <user>`: Sets the host of current/next DSC to given user. Can only be used by songmaster, mod and botmaster role.
+- `dsc set state <registration|voting>`: Sets the current DSC phase to registration or voting. Can only be used by songmaster, mod and botmaster role.
+- `dsc set stateend <DD.MM.JJJJ> [HH:MM]`: Sets the end date for current phase. Must be a valid date and time. If no time is given, 23:59 will be used. Can only be used by songmaster, mod and botmaster role.
+- `dsc set yt`: Sets the Youtube playlist link. Can only be used by songmaster, mod and botmaster role.
+
+## Getting Plugin
+Provides some commands that only returns some messages or data.
+- `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
+- `ping`: Returns "Pong!"
+- `mud`: Returns "kip!"
+- `mudkip`: Returns a Youtube link to a Mudkip video.
+- `nico`: Returns "***N I C O   A U F S   M A U L !***"
