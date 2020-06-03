@@ -51,7 +51,7 @@ Starts a quiz in the channel.
 - `kwis`: Starts a quiz. Arguments (in any order) (omittable):
   - Method: What to do. Can be `start` or `stop`.
   - Amount of questions: Any integer (below the limit). Defines the length of the quiz round.
-  - Quiz database: Currently only opentdb.
+  - Quiz database: Currently only `opentdb`.
   - Category: Quiz category. Currently, only one category is supported. If omitted, depends on the channel in which the quiz takes place. Can be: `any`, `general`, `books`, `film`, `music`, `musical`/`theatre`, `tv`, `games`, `boardgames`, `science`/`nature`, `computers`, `math`, `mythology`, `sports`, `geography`, `history`, `politics`, `art`, `celebrities`, `animals`, `vehicles`, `comics`, `gadgets`, `anime`/`manga`, `cartoons`
 
 # Powerpoint engineering
