@@ -45,10 +45,13 @@ Provides some commands that only returns some messages or data.
 - `mudkip`: Returns a Youtube link to a Mudkip video.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
 
-## Kwis Plugin (FUTURE / UNDER DEVELOPMENT)
+# Under development / in a future release
+## Kwis Plugin
 Starts a quiz in the channel.
 - `kwis`: Starts a quiz. Arguments (in any order) (omittable):
 -- Method: What to do. Can be `start` or `stop`.
 -- Amount of questions: Any integer (below the limit). Defines the length of the quiz round.
 -- Quiz database: Currently only opentdb.
 -- Category: Quiz category. Currently, only one category is supported. If omitted, depends on the channel in which the quiz takes place. Can be: `any`, `general`, `books`, `film`, `music`, `musical`/`theatre`, `tv`, `games`, `boardgames`, `science`/`nature`, `computers`, `math`, `mythology`, `sports`, `geography`, `history`, `politics`, `art`, `celebrities`, `animals`, `vehicles`, `comics`, `gadgets`, `anime`/`manga`, `cartoons`
+
+# Powerpoint engineering
