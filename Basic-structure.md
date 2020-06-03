@@ -2,6 +2,6 @@
 - Base plugin class with register, config object and read/write config
 - For future: subdirs for plugins
 - Plugin API calls register, read/write config
-- Each API needs a base modul in plugin dir and can have a subdir with its resources and modules
+- Each Plugin needs a base modul in plugin dir and can have a subdir with its resources and modules
 - Config API for reading/writing config
 - All config data (incl. .env data) in json
