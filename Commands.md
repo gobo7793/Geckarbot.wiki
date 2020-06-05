@@ -47,12 +47,20 @@ Provides some commands that only returns some messages or data.
 
 # In a future release (subject to change)
 ## Kwis Plugin
-Starts a quiz in the channel.
-- `kwis`: Starts a quiz. Arguments (in any order) (omittable):
-  - Method: What to do. Can be `start` or `stop`.
-  - Amount of questions: Any integer (below the limit). Defines the length of the quiz round.
-  - Quiz database: Currently only `opentdb`.
-  - Game mode: `race` or `points` (Currently only `race`).
+Starts a kwiss in the channel.
+- `kwis`: Starts a kwiss. Arguments (in any order) (omittable):
+  - Method: What to do. Can be `start` (default), `stop`, `pause`, `resume`, `status` or `score`.
+  - Amount of questions: Any integer (below the limit). Defines the length of the kwiss round.
+  - Question database: Currently only `opentdb`.
+  - Game mode: `race` or `points` (Currently only `race`). For explanations, see below.
   - Difficulty: `easy`, `medium` or `hard`
   - Category: Quiz category. Currently, only one category is supported. If omitted, depends on the channel in which the quiz takes place. Can be: `any`, `general`, `books`, `film`, `music`, `musical`/`theatre`, `tv`, `games`, `boardgames`, `science`/`nature`, `computers`, `math`, `mythology`, `sports`, `geography`, `history`, `politics`, `art`, `celebrities`, `animals`, `vehicles`, `comics`, `gadgets`, `anime`/`manga`, `cartoons`
 - Examples: `!kwis 20 start`, `!kwis`, `!kwis math`
+
+### Race mode
+In `race` (aka Winner takes it all), the first user who types in the correct answer wins the point of the round. At the end of the kwiss, the user who acquired the most points wins.
+
+### Points mode
+In `points`, the kwiss begins with a registration period where all participants have to register via `!kwiss register`.
+In every round, every participant has to type his answer. In every round, every participant whose answer was correct gets a point.
+At the end of the kwiss, the user who acquired the most points wins.
