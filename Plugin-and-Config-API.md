@@ -92,7 +92,17 @@ The general bot system configuration is accessable via the `Config()` class. The
 }
 ```
 
-The `CHAN_IDS` and `ROLE_IDS` dictionaries can extended to provide extra channel features for plugins. The `Config()` attributes to get the general system configuration are named like in the json file, so you can access the server id via `Config().SERVER_ID`.
+- `DISCORD_TOKEN`: The bot token provided from Discord to connect with the bot
+- `SERVER_ID`: The ID of the server to connect
+- `CHAN_IDS`: The IDs for channels on the server
+  - `bot-interna`: The channel for output error messages
+- `ROLE_IDS`: The IDs for roles on the server
+  - `admin`: The server admin role
+  - `botmaster`: The role for (main) bot developer
+- `DEBUG_MODE`: For debugging, if True print debug output like full exception trace to console instead of a shorter version to `bot-interna` channel
+- `DEBUG_WHITELIST`: Only affected if `DEBUG_MODE` is True, provides a list of the IDs of the only users, the bot should react
+
+The `CHAN_IDS` and `ROLE_IDS` dictionaries can extended to provide extra channel features for plugins. The `Config()` attributes to get the general system configuration are named like in the json file, so you can access the server id via `Config().SERVER_ID` for example.
 
 For fast access to some special channel and role IDs, there are following additional attributes provided by `Config()`:
 - `DEBUG_CHAN_ID`: Channel ID for channel `bot-interna`
