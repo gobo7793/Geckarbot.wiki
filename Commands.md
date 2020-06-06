@@ -1,11 +1,12 @@
 # Full command reference
 
 ## Bot Management
-Bot Management commands are native commands independent from the plugin API.
+Commands provided from the bot management core plugin.
 
 ### General
-- `reload`: Reloads the bot configuration from file. Can only be used by mod and botmaster role.
-- `version`: Prints the current running bot version. Can only be used by mod and botmaster role.
+- `plugins`: List all current loaded plugins.
+- `reload [plugin_name]`: Reloads the configuration of the given plugin, or if no plugin given, from all plugins. Can only be used by mod and botmaster role.
+- `version`: Prints the current running bot version.
 
 ### Blacklist
 Users on Blacklist can't use any bot provided features.
@@ -40,10 +41,12 @@ Provides management and information commands for DSC
 ## Getting Plugin
 Provides some commands that only returns some messages or data.
 - `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
-- `ping`: Returns "Pong!"
 - `mud`: Returns "kip!"
 - `mudkip`: Returns a Youtube link to a Mudkip video.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
+- `ping`: Returns "Pong!"
+- `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
+- `liebe`: Returns a Youttube link to provide some love.
 
 # In a future release (subject to change)
 ## Kwis Plugin
