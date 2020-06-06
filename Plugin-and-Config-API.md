@@ -109,9 +109,9 @@ For fast access to some special channel and role IDs, there are following additi
 - `ADMIN_ROLE_ID`: Role ID for role `admin`
 - `BOTMASTER_ROLE_ID`: Role ID for role `botmaster`
 
-### Tips, tricks and some notes
+## Tips, tricks and some notes
 
-#### Fast access to plugin config
+### Fast access to plugin config
 
 To fast access without typing `Config().get(self)['config_key']` every time to access the plugins configuration, you can create a function for it:
 
@@ -122,6 +122,6 @@ To fast access without typing `Config().get(self)['config_key']` every time to a
 
 Don't create a instance attribute to save the configuration in it, it won't work. Well, technically yes, but the config API has no access to it and can't save the configuration.
 
-#### PluginSlot class technical information
+### PluginSlot class technical information
 
 Each plugin configuration data is saved in a `conf.PluginSlot` instance. The `PluginSlot` is like a tuple to access the plugins instance, its module name and its config inside the Config API. During plugin registration, for every registered plugin a `PluginSlot` instance will be created and filled and saved in `Config().plugins` list.
