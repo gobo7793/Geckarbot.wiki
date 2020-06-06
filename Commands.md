@@ -48,7 +48,6 @@ Provides some commands that only returns some messages or data.
 - `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
 - `liebe`: Returns a Youttube link to provide some love.
 
-# In a future release (subject to change)
 ## Kwis Plugin
 Starts a kwiss in the channel.
 - `kwis`: Starts a kwiss. Arguments (in any order) (omittable):
@@ -67,3 +66,5 @@ In `race` (aka Winner takes it all), the first user who types in the correct ans
 In `points`, the kwiss begins with a registration period where all participants have to register via `!kwiss register`.
 In every round, every participant has to type his answer. In every round, every participant whose answer was correct gets a point.
 At the end of the kwiss, the user who acquired the most points wins.
+
+# In a future release (subject to change)
