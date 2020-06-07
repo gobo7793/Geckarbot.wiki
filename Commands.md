@@ -1,10 +1,8 @@
 # Full command reference
-
-**Plugin TOC:**
-- [Mod](#Bot-Management)
-- [Getting](#Getting-Plugin)
-- [Misc](#Misc-Plugin)
-- [Kwiss](#Kwis-Plugin)
+- [Mod Plugin](#Bot-Management)
+- [Getting Plugin](#Getting-Plugin)
+- [Misc Plugin](#Misc-Plugin)
+- [Kwiss Plugin](#Kwis-Plugin)
 - [Future releases](#Future-Releases)
 
 ## Bot Management
