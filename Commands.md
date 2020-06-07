@@ -1,5 +1,12 @@
 # Full command reference
 
+**Plugin TOC:**
+- [Mod](#Bot-Management)
+- [Getting](#Getting-Plugin)
+- [Misc](#Misc-Plugin)
+- [Kwiss](#Kwis-Plugin)
+- [Future releases](#Future-Releases)
+
 ## Bot Management
 Commands provided from the bot management core plugin.
 
@@ -67,6 +74,7 @@ In `points`, the kwiss begins with a registration period where all participants 
 In every round, every participant has to type his answer. In every round, every participant whose answer was correct gets a point.
 At the end of the kwiss, the user who acquired the most points wins.
 
-# In a future release (subject to change)
+# Future Releases
+Note: Commands listed here for future releases are not final. Subject to change.
 ## Misc
 * `!update [version]` Updates the Bot to the newest version (if available) or `version`. This includes a shutdown, so be careful. Admins and botmasters only.
