@@ -59,8 +59,8 @@ Starts a kwiss in the channel.
   - Category: Quiz category. Currently, only one category is supported. If omitted, depends on the channel in which the quiz takes place. Can be: `any`, `general`, `books`, `film`, `music`, `musical`/`theatre`, `tv`, `games`, `boardgames`, `science`/`nature`, `computers`, `math`, `mythology`, `sports`, `geography`, `history`, `politics`, `art`, `celebrities`, `animals`, `vehicles`, `comics`, `gadgets`, `anime`/`manga`, `cartoons`
 - Examples: `!kwis 20 start`, `!kwis`, `!kwis math`
 
-### Race mode
-In `race` (aka Winner takes it all), the first user who types in the correct answer wins the point of the round. At the end of the kwiss, the user who acquired the most points wins.
+### Rush mode
+In `rush` (aka Winner takes it all), the first user who types in the correct answer wins the point of the round. At the end of the kwiss, the user who acquired the most points wins.
 
 ### Points mode
 In `points`, the kwiss begins with a registration period where all participants have to register via `!kwiss register`.
@@ -68,3 +68,5 @@ In every round, every participant has to type his answer. In every round, every 
 At the end of the kwiss, the user who acquired the most points wins.
 
 # In a future release (subject to change)
+## Misc
+* `!update [version]` Updates the Bot to the newest version (if available) or `version`. This includes a shutdown, so be careful. Admins and botmasters only.
