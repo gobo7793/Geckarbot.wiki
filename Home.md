@@ -9,5 +9,5 @@ The most important at first: The [discord.py Documentation](https://discordpy.re
 - [Kwiss](https://github.com/gobo7793/Geckarbot/wiki/Commands#kwis-plugin): Provides a Quiz
 - Guessing: Provides a number guessing game
 
-### Informations for developer:
+### For developer:
 - [Plugin and Config API](https://github.com/gobo7793/Geckarbot/wiki/Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
