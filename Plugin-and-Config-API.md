@@ -6,7 +6,7 @@ We differ two types of plugins: Core plugins and regular plugins. Core plugins a
 
 ### Provide and load a plugin
 
-To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a own Cog class named `Plugin` must be defined with the following __init__ function:
+To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a own Cog class named `Plugin` must be defined with the following __init__ and default_config functions:
 
 ```python
 from discord.ext import commands
@@ -16,9 +16,14 @@ class Plugin(commands.Cog):
         self.bot = bot
         super(commands.Cog).__init__()
         bot.register(self)
+
+    def default_config(self):
+        return {}
 ```
 
 The Plugin API creates the Cog instance and gives the bot instance to instantiate the Cog. The Cog must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration.
+
+If the Config API can't load the plugins config, the default configuration provided via `default_configuration()` will be used. It should return a dictionary with its default config, or if no default config should be provided, an empty dictionary.
 
 More information about Cogs can be found at [discord.py Documentation](https://discordpy.readthedocs.io/en/latest/ext/commands/cogs.html#ext-commands-cogs).
 
@@ -41,11 +46,11 @@ Note: You can't be sure, that a core plugin has features provided in `bot.coreda
 
 ## Config API
 
-The Config API provides configuration management for plugins. To access the Config API the plugin as to be registered via the Plugin API. Like mentioned before, during registration on the Plugin API, a plugin will also be registered on the Config API and its config will be loaded from its configuration file.
+The Config API provides configuration, storage and language/string management for plugins. To access the Config API the plugin has to be registered via the Plugin API. Like mentioned before, during registration on the Plugin API, a plugin will also be registered on the Config API and its config will be loaded from its configuration file.
 
 The configuration for a plugin is provided as a dictionary.
 
-Each plugins cofiguration will be saved inside the config directory named after the plugins module name, like `config/plugins.pluginmodule.json`.
+Each plugins cofiguration will be saved inside the config directory named after the plugins module name, like `config/pluginmodule.json`.
 
 ### Accessing Plugin config
 
@@ -55,21 +60,36 @@ The config API is stored in the module `conf` and can be access via the singleto
 - `load(plugin)`: Loads the configuration of the given plugin instance from json file. If errors occured during loading, False will be returned and the default config for the plugin will be loaded. If configuration is successfully loaded, True will be returned, and None if plugin is not registered.
 - `load_all()`: Loads the configuration of all current registered plugins. If a configuration for a plugin can't be loaded, the plugins default configuration will be loaded. It's a function provided for core plugins, SO NEVER CALL IT FROM A REGULAR PLUGIN!
 
-### Default configuration
+### Plugin storage
 
-If a plugin has no configuration json file or the json file can't be readed, a default configuration for the plugin will be loaded. Currently it's for all plugins an empty dictionary, so each plugin must handle a default configuration by itself, like:
+The Config API provides a storage access for plugins. The function `Config().storage_dir(plugin)` provides the storage directory for the given plugin to load additional resources. The resources has to be saved in a directory named `storage/<pluginname>/`.
+
+Resources can be accessed like:
 
 ```python
-class Plugin(commands.Cog)
-    def __init__(self, bot):
-        ...
-        self.load_def_config()
+file = discord.File(f"{Config().storage_dir(self)}/mimimi.mp3")
+```
 
-    def load_def_config(self):
-        Config().get(self)['a'] = Config().get(self).get('a', {})
+### Language/Strings
 
-        Config().get(self)['a']['aa'] = Config().get(self)['a'].get('aa', "default aa")
-        Config().get(self)['a']['ab'] = Config().get(self)['a'].get('aa', "default ab")
+The Config API provides a language/string feature to get strings from a stringfile to output it for user in their language. The string file has to be provided in the storage directory of the plugin in a module named lang, like `storage/<pluginname>/lang.py`. The module must have a dictionary also named `lang` where the key is the 2-letter-code of the language. Each key needs also have the strings with its identifier and content:
+
+```python
+lang = {
+    'en': {
+        'kicker_title': "Kicker.de-Tabellenlinks",
+        'nico_output' : "***{}  A U F S   M A U L !***   :right_facing_fist_tone1::cow:"
+        }
+    }
+```
+
+As you can see, you can use brakets to insert additional content like in the `str.format()` function. To access the language based string use `Config().lang(plugin, str_name, *args)`. The plugin instance is needed to get the plugins string file, in which will be searched for current system language, which is saved in `Config().LANGUAGE_CODE`. So it's possible to support multiple languages. If current system language is not found in the string file, the english (`en`) strings will be used. Inside the language the string with the identifier `str_name` will be returned with `*args` as `str.format()` arguments to insert, like:
+
+```python
+>> print(Config().lang(self, 'kicker_title'))
+Kicker.de-Tabellenlinks
+>> print(Config().lang(self, 'nico_output', "N I C O"))
+***N I C O  A U F S   M A U L !***   :right_facing_fist_tone1::cow:
 ```
 
 ### Bot system configuration
@@ -81,11 +101,14 @@ The general bot system configuration is accessable via the `Config()` class. The
     "DISCORD_TOKEN": "",
     "SERVER_ID": 0,
     "CHAN_IDS": {
-        "bot-interna": 0
+        "admin": 0,
+        "bot-interna": 0,
+        "music": 0
     },
     "ROLE_IDS": {
         "admin": 0,
-        "botmaster": 0
+        "botmaster": 0,
+        "songmaster": 0
     },
     "DEBUG_MODE": "False",
     "DEBUG_WHITELIST": [ ]
@@ -95,6 +118,7 @@ The general bot system configuration is accessable via the `Config()` class. The
 - `DISCORD_TOKEN`: The bot token provided from Discord to connect with the bot
 - `SERVER_ID`: The ID of the server to connect
 - `CHAN_IDS`: The IDs for channels on the server
+  - `admin`: The channel for admin log messages
   - `bot-interna`: The channel for output error messages
 - `ROLE_IDS`: The IDs for roles on the server
   - `admin`: The server admin role
