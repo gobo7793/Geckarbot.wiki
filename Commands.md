@@ -3,6 +3,7 @@
 - [Getting Plugin](#Getting-Plugin)
 - [Misc Plugin](#Misc-Plugin)
 - [Kwiss Plugin](#Kwis-Plugin)
+- [Number Guessing Plugin](#Number-Guessing-Plugin)
 - [Future releases](#Future-Releases)
 
 ## Bot Management
@@ -71,6 +72,30 @@ In `rush` (aka Winner takes it all), the first user who types in the correct ans
 In `points`, the kwiss begins with a registration period where all participants have to register via `!kwiss register`.
 In every round, every participant has to type his answer. In every round, every participant whose answer was correct gets a point.
 At the end of the kwiss, the user who acquired the most points wins.
+
+## Number Guessing Plugin
+Starts a guessing game.
+- `guess <number>`: Enters a guess.
+- `guess start`: Starts a new single game with range from 1 to 100 if no channel game is active.
+- `guess start [channel|single]`: Starts a new channel or single game with range from 1 to 100.
+- `guess start [channel|single] [Range_From] [Range_To]`: Starts a new channel or single game with range from and to. Range needs to be all positive without 0.
+- `guess stop`: Stops an active game.
+- `guess status`: Shows the status of all currently active games.
+- `guess status all`: Shows the status of all currently active games.
+- `guess status channel`: Shows the status of a currently active channel game in that particular channel.
+- `guess status channel all`: Shows the status of all currently active channel games.
+- `guess status single`: Shows the status of a currently active single game of that particular user.
+- `guess status single all`: Shows the status of all currently active single games.
+
+Note: If a single game is active guesses will always count to that game, no matter if a channel game is active too. In order to participate in a channel game the single game needs to be finished first either through successfully finish guessing or stopping the game.
+
+### Channel Games
+For playing a round together it is possible to start a channel game in order to enable all members in that channel to enter a guess.
+
+### Single Games
+In this game mode guessing is only possible for one user.
+
+###
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
