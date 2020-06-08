@@ -46,13 +46,14 @@ Provides management and information commands for DSC
 
 ## Getting Plugin
 Provides some commands that only returns some messages or data.
+- `geck`: Returns a picture of Treeckos
 - `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
+- `liebe`: Returns a Youttube link to provide some love.
+- `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
 - `mud`: Returns "kip!"
 - `mudkip`: Returns a Youtube link to a Mudkip video.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
 - `ping`: Returns "Pong!"
-- `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
-- `liebe`: Returns a Youttube link to provide some love.
 
 ## Kwis Plugin
 Starts a kwiss in the channel.
