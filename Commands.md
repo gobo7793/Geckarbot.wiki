@@ -100,5 +100,10 @@ In this game mode guessing is only possible for one user.
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
-## Misc
-* `!update [version]` Updates the Bot to the newest version (if available) or `version`. This includes a shutdown, so be careful. Admins and botmasters only.
+## Bot Management
+### Version control
+* `!version` Returns the current version the bot is running.
+* `!news` Returns the latest release notes. This is not necessarily the version the bot is running.
+* `!update check` Checks if there is a new version that the bot could be updated to.
+* `!update` Updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
+* `!replace` On !update, the bot asks for a confirmation. This is it.
