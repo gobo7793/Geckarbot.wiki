@@ -55,9 +55,9 @@ Provides some commands that only returns some messages or data.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
 - `ping`: Returns "Pong!"
 
-## Kwis Plugin
+## Kwiss Plugin
 Starts a kwiss in the channel.
-- `kwis`: Starts a kwiss. Arguments (in any order) (omittable):
+- `kwiss`: Starts a kwiss. Arguments (in any order) (omittable):
   - Method: What to do. Can be `start` (default), `stop`, `pause`, `resume`, `status` or `score`.
   - Amount of questions: Any integer (below the limit). Defines the length of the kwiss round.
   - Question database: Currently only `opentdb`.
