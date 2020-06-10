@@ -6,7 +6,7 @@ The most important at first: The [discord.py Documentation](https://discordpy.re
 - [Mod](https://github.com/gobo7793/Geckarbot/wiki/Commands#bot-management): Basic bot management features (core plugin)
 - [Getting](https://github.com/gobo7793/Geckarbot/wiki/Commands#getting-plugin): Commands to get simple messages or data
 - [Misc](https://github.com/gobo7793/Geckarbot/wiki/Commands#misc-plugin): Miscellaneous commands
-- [Kwiss](https://github.com/gobo7793/Geckarbot/wiki/Commands#kwis-plugin): Provides a Quiz
+- [Kwiss](https://github.com/gobo7793/Geckarbot/wiki/Commands#kwiss-plugin): Provides a Quiz
 - Guessing: Provides a number guessing game
 
 ### For developer:
