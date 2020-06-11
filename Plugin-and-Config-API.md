@@ -34,8 +34,7 @@ Core plugins are allowed to provide some extra features for other plugins and th
 
 ```python
     def __init__(self, bot):
-        self.bot = bot
-        super(commands.Cog).__init__()
+        super().__init__()
         bot.register(self)
         
         self.blacklist = Blacklist(self)
