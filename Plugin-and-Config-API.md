@@ -6,22 +6,23 @@ We differ two types of plugins: Core plugins and regular plugins. Core plugins a
 
 ### Provide and load a plugin
 
-To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a own Cog class named `Plugin` must be defined with the following __init__ and default_config functions:
+To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a class which inherits from `Geckarbot.BasePlugin` must be defined with the following __init__ function:
 
 ```python
-from discord.ext import commands
+from Geckarbot import BasePlugin
 
-class Plugin(commands.Cog):
+class Plugin(BasePlugin):
+
     def __init__(self, bot):
-        self.bot = bot
-        super(commands.Cog).__init__()
+        super().__init__(bot)
         bot.register(self)
-
-    def default_config(self):
-        return {}
 ```
 
-The Plugin API creates the Cog instance and gives the bot instance to instantiate the Cog. The Cog must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration.
+The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It defines and provides following functions to Plugins which can be overwritten by Plugins:
+- `default_config(self)`: Provides a default configuration to the Config API if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
+- shutdown(self): It's called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here. The function has to be a coroutine (async).
+
+The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration.
 
 If the Config API can't load the plugins config, the default configuration provided via `default_configuration()` will be used. It should return a dictionary with its default config, or if no default config should be provided, an empty dictionary.
 
