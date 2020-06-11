@@ -1,5 +1,5 @@
 # Full command reference
-- [Mod Plugin](#Bot-Management)
+- [Bot Management](#Bot-Management)
 - [Getting Plugin](#Getting-Plugin)
 - [Misc Plugin](#Misc-Plugin)
 - [Kwiss Plugin](#Kwis-Plugin)
@@ -110,3 +110,8 @@ Note: Commands listed here for future releases are not final. Subject to change.
 * `!update check` checks if there is a new version that the bot could be updated to.
 * `!update` updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
 * `!replace` On !update, the bot asks for a confirmation. This is it.
+
+### Disabling Commands
+- `dislist`: List all disabled commands.
+- `disable <command> [hours]`: Disables the given command in the channel in which the `!disable` cmd is used. If a positive amount of hours is given, the command will be automated reenabled after that time. Admins and botmasters only.
+- `enable <command>`: Enables the given command in the channel in which the `!enable` cmd is used. Admins and botmasters only.
