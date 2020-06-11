@@ -56,6 +56,7 @@ Each plugins cofiguration will be saved inside the config directory named after 
 
 The config API is stored in the module `conf` and can be access via the singleton class `Config()`. It provides following functions to access the plugin configuration:
 - `get(plugin)`: Returns the configuration of the given plugin instance. If plugin is not registered, None will be returned.
+- `set(plugin, config)`: Sets the given configuration instance as configuration for the given plugin. Must be serializable to json!
 - `save(plugin)`: Saves the configuration of the given plugin instance to json file. Returns if file was saved successfully or None if plugin is not registered.
 - `load(plugin)`: Loads the configuration of the given plugin instance from json file. If errors occured during loading, False will be returned and the default config for the plugin will be loaded. If configuration is successfully loaded, True will be returned, and None if plugin is not registered.
 - `load_all()`: Loads the configuration of all current registered plugins. If a configuration for a plugin can't be loaded, the plugins default configuration will be loaded. It's a function provided for core plugins, SO NEVER CALL IT FROM A REGULAR PLUGIN!
@@ -117,10 +118,10 @@ The general bot system configuration is accessable via the `Config()` class. The
 
 - `DISCORD_TOKEN`: The bot token provided from Discord to connect with the bot
 - `SERVER_ID`: The ID of the server to connect
-- `CHAN_IDS`: The IDs for channels on the server
+- `CHAN_IDS`: The IDs for channels on the server, important channels are:
   - `admin`: The channel for admin log messages
   - `bot-interna`: The channel for output error messages
-- `ROLE_IDS`: The IDs for roles on the server
+- `ROLE_IDS`: The IDs for roles on the server, important roles are:
   - `admin`: The server admin role
   - `botmaster`: The role for (main) bot developer
 - `DEBUG_MODE`: For debugging, if True print debug output like full exception trace to console instead of a shorter version to `bot-interna` channel
@@ -144,7 +145,7 @@ To fast access without typing `Config().get(self)['config_key']` every time to a
         return Config().get(self)['a']
 ```
 
-Don't create a instance attribute to save the configuration in it, it won't work. Well, technically yes, but the config API has no access to it and can't save the configuration.
+Don't create a instance attribute to save the configuration in it, it won't work. Well, technically yes, but the config API has no access to it and can't save the configuration. If you want to handle a config object by yourself, don't forget to use `Config().set()` to save the data to the Config API!
 
 The same also works for access to language/string file.
 
