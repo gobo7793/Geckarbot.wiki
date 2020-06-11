@@ -20,7 +20,7 @@ class Plugin(BasePlugin):
 
 The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It defines and provides following functions to Plugins which can be overwritten by Plugins:
 - `default_config(self)`: Provides a default configuration to the Config API if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
-- shutdown(self): It's called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here. The function has to be a coroutine (async).
+- `shutdown(self)`: It's called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here. The function has to be a coroutine (async).
 
 The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration.
 
