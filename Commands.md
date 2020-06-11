@@ -100,10 +100,13 @@ In this game mode guessing is only possible for one user.
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
+## Feedback
+* `!complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
+* `!redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
 ## Bot Management
 ### Version control
-* `!version` Returns the current version the bot is running.
-* `!news` Returns the latest release notes. This is not necessarily the version the bot is running.
-* `!update check` Checks if there is a new version that the bot could be updated to.
-* `!update` Updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
+* `!version` returns the current version the bot is running.
+* `!news` returns the latest release notes. This is not necessarily the version the bot is running.
+* `!update check` checks if there is a new version that the bot could be updated to.
+* `!update` updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
 * `!replace` On !update, the bot asks for a confirmation. This is it.
