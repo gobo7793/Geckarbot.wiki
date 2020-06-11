@@ -146,6 +146,8 @@ To fast access without typing `Config().get(self)['config_key']` every time to a
 
 Don't create a instance attribute to save the configuration in it, it won't work. Well, technically yes, but the config API has no access to it and can't save the configuration.
 
+The same also works for access to language/string file.
+
 ### PluginSlot class technical information
 
 Each plugin configuration data is saved in a `conf.PluginSlot` instance. The `PluginSlot` is like a tuple to access the plugins instance, its module name and its config inside the Config API. During plugin registration, for every registered plugin a `PluginSlot` instance will be created and filled and saved in `Config().plugins` list.
