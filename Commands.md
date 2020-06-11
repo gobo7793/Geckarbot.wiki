@@ -115,3 +115,6 @@ Note: Commands listed here for future releases are not final. Subject to change.
 - `dislist`: List all disabled commands.
 - `disable <command> [hours]`: Disables the given command in the channel in which the `!disable` cmd is used. If a positive amount of hours is given, the command will be automated reenabled after that time. Admins and botmasters only.
 - `enable <command>`: Enables the given command in the channel in which the `!enable` cmd is used. Admins and botmasters only.
+
+## DSC
+- `dsc set status [message]`: Sets a status message for additional informations. To remove give no message. Can only be used by songmaster, admin and botmaster role.
