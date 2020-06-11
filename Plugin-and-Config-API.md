@@ -6,7 +6,7 @@ We differ two types of plugins: Core plugins and regular plugins. Core plugins a
 
 ### Provide and load a plugin
 
-To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a class which inherits from `Geckarbot.BasePlugin` must be defined with the following __init__ function:
+To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a class `Plugin` which inherits from `Geckarbot.BasePlugin` must be defined with the following `__init__` function:
 
 ```python
 from Geckarbot import BasePlugin
