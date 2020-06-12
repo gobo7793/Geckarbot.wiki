@@ -1,9 +1,10 @@
 # Full command reference
 - [Bot Management](#Bot-Management)
-- [Getting Plugin](#Getting-Plugin)
-- [Misc Plugin](#Misc-Plugin)
-- [Kwiss Plugin](#Kwis-Plugin)
-- [Number Guessing Plugin](#Number-Guessing-Plugin)
+- [Feedback Plugin](#Feedback)
+- [DSC Plugin](#DSC)
+- [Misc Plugin](#Misc)
+- [Kwiss Plugin](#Kwis)
+- [Number Guessing Plugin](#Number-Guessing)
 - [Future releases](#Future-Releases)
 
 ## Bot Management
@@ -59,7 +60,7 @@ Provides management and information commands for DSC
 ## Bot Management
 * `about`: Prints the credits.
 
-## Misc Plugin
+## Misc
 Provides miscellaneous commands.
 - `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
 - `geck`: Returns a picture of Treeckos
@@ -71,7 +72,7 @@ Provides miscellaneous commands.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
 - `ping`: Returns "Pong!"
 
-## Kwiss Plugin
+## Kwiss
 Starts a kwiss in the channel.
 - `kwiss`: Starts a kwiss. Arguments (in any order) (omittable):
   - Method: What to do. Can be `start` (default), `stop`, `pause`, `resume`, `status` or `score`.
@@ -90,7 +91,7 @@ In `points`, the kwiss begins with a registration period where all participants 
 In every round, every participant has to type his answer. In every round, every participant whose answer was correct gets a point.
 At the end of the kwiss, the user who acquired the most points wins.
 
-## Number Guessing Plugin
+## Number Guessing
 Starts a guessing game.
 - `guess <number>`: Enters a guess.
 - `guess start`: Starts a new single game with range from 1 to 100 if no channel game is active.
@@ -112,7 +113,9 @@ For playing a round together it is possible to start a channel game in order to 
 ### Single Games
 In this game mode guessing is only possible for one user.
 
-###
+
+***
+
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
