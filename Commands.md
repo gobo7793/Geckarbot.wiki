@@ -10,15 +10,20 @@
 Commands provided from the bot management core plugin.
 
 ### General
+- `about`: Prints the credits.
 - `plugins`: List all current loaded plugins.
 - `reload [plugin_name]`: Reloads the configuration of the given plugin, or if no plugin given, from all plugins. Can only be used by admin and botmaster role.
-- `version`: Prints the current running bot version.
 
 ### Blacklist
 Users on Blacklist can't use any bot provided features.
 - `blacklist list`: Lists all users on the bot blacklist.
 - `blacklist add <user>`: Adds the given user to the blacklist. Can only be used by admin and botmaster role.
 - `blacklist del <user>`: Removes the given user from the blacklist.  Can only be used by admin and botmaster role.
+
+### Disabling Commands
+- `dislist`: List all disabled commands.
+- `disable <command> [hours]`: Disables the given command in the channel in which the `!disable` cmd is used. If a positive amount of hours is given, the command will be automated reenabled after that time. Admins and botmasters only.
+- `enable <command>`: Enables the given command in the channel in which the `!enable` cmd is used. Admins and botmasters only.
 
 ### Greylist
 Users on Greylist can't use the setted commands or bot provided games.
@@ -30,11 +35,14 @@ Users on Greylist can't use the setted commands or bot provided games.
   - `greylist del <user> [game]`: Removes the given game or all games from users greylist. Can only be used by admin and botmaster role.
   - `greylist del [game]`: Removes the given game or all games from the greylist of the user who used the command.
 
-## Misc Plugin
-Provides miscellaneous commands.
-- `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
+### Version control
+* `version` returns the current version the bot is running.
+* `news` returns the latest release notes. This is not necessarily the version the bot is running.
+* `update check` checks if there is a new version that the bot could be updated to.
+* `update` updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
+* `replace` On !update, the bot asks for a confirmation. This is it.
 
-### DSC
+## DSC
 Provides management and information commands for DSC
 - `dsc`: Base command, if no subcommand invoked, `dsc info` will be executed.
 - `dsc info`: Returns base infos about current/next DSC. Displays host and registration file link, on voting phase also the Youtube playlist link. If phase ending date is in past, no date will be displayed.
@@ -42,10 +50,18 @@ Provides management and information commands for DSC
 - `dsc set host <user>`: Sets the host of current/next DSC to given user. Can only be used by songmaster, admin and botmaster role.
 - `dsc set state <registration|voting>`: Sets the current DSC phase to registration or voting. Can only be used by songmaster, admin and botmaster role.
 - `dsc set stateend <DD.MM.JJJJ> [HH:MM]`: Sets the end date for current phase. Must be a valid date and time. If no time is given, 23:59 will be used. Can only be used by songmaster, admin and botmaster role.
+- `dsc set status [message]`: Sets a status message for additional informations. To remove give no message. Can only be used by songmaster, admin and botmaster role.
 - `dsc set yt`: Sets the Youtube playlist link. Can only be used by songmaster, admin and botmaster role.
 
-## Getting Plugin
-Provides some commands that only returns some messages or data.
+## Feedback
+* `complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
+* `redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
+## Bot Management
+* `about`: Prints the credits.
+
+## Misc Plugin
+Provides miscellaneous commands.
+- `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
 - `geck`: Returns a picture of Treeckos
 - `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
 - `liebe`: Returns a Youttube link to provide some love.
@@ -100,23 +116,3 @@ In this game mode guessing is only possible for one user.
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
-## Feedback
-* `complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
-* `redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
-## Bot Management
-* `about`: Prints the credits.
-
-### Version control
-* `version` returns the current version the bot is running.
-* `news` returns the latest release notes. This is not necessarily the version the bot is running.
-* `update check` checks if there is a new version that the bot could be updated to.
-* `update` updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
-* `replace` On !update, the bot asks for a confirmation. This is it.
-
-### Disabling Commands
-- `dislist`: List all disabled commands.
-- `disable <command> [hours]`: Disables the given command in the channel in which the `!disable` cmd is used. If a positive amount of hours is given, the command will be automated reenabled after that time. Admins and botmasters only.
-- `enable <command>`: Enables the given command in the channel in which the `!enable` cmd is used. Admins and botmasters only.
-
-## DSC
-- `dsc set status [message]`: Sets a status message for additional informations. To remove give no message. Can only be used by songmaster, admin and botmaster role.
