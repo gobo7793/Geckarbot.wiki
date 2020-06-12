@@ -5,6 +5,7 @@
 - [Kwiss Plugin](#Kwis)
 - [Misc Plugin](#Misc)
 - [Number Guessing Plugin](#Number-Guessing)
+- [Timer Plugin](#Timer)
 - [Future releases](#Future-Releases)
 
 ## Bot Management
