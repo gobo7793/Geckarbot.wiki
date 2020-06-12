@@ -111,7 +111,7 @@ The general bot system configuration is accessable via the `Config()` class. The
         "botmaster": 0,
         "songmaster": 0
     },
-    "DEBUG_MODE": "False",
+    "DEBUG_MODE": false,
     "DEBUG_WHITELIST": [ ]
 }
 ```
@@ -124,8 +124,8 @@ The general bot system configuration is accessable via the `Config()` class. The
 - `ROLE_IDS`: The IDs for roles on the server, important roles are:
   - `admin`: The server admin role
   - `botmaster`: The role for (main) bot developer
-- `DEBUG_MODE`: For debugging, if True print debug output like full exception trace to console instead of a shorter version to `bot-interna` channel
-- `DEBUG_WHITELIST`: Only affected if `DEBUG_MODE` is True, provides a list of the IDs of the only users, the bot should react
+- `DEBUG_MODE`: For debugging, if `true` print debug output like full exception trace to console instead of a shorter version to `bot-interna` channel
+- `DEBUG_WHITELIST`: Only affected if `DEBUG_MODE` is `true`, provides a list of the IDs of the only users, the bot should react
 
 The `CHAN_IDS` and `ROLE_IDS` dictionaries can extended to provide extra channel features for plugins. The `Config()` attributes to get the general system configuration are named like in the json file, so you can access the server id via `Config().SERVER_ID` for example.
 
