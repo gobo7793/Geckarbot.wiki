@@ -2,8 +2,8 @@
 - [Bot Management](#Bot-Management)
 - [Feedback Plugin](#Feedback)
 - [DSC Plugin](#DSC)
-- [Misc Plugin](#Misc)
 - [Kwiss Plugin](#Kwis)
+- [Misc Plugin](#Misc)
 - [Number Guessing Plugin](#Number-Guessing)
 - [Future releases](#Future-Releases)
 
@@ -60,18 +60,6 @@ Provides management and information commands for DSC
 ## Bot Management
 * `about`: Prints the credits.
 
-## Misc
-Provides miscellaneous commands.
-- `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
-- `geck`: Returns a picture of Treeckos
-- `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
-- `liebe`: Returns a Youttube link to provide some love.
-- `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
-- `mud`: Returns "kip!"
-- `mudkip`: Returns a Youtube link to a Mudkip video.
-- `nico`: Returns "***N I C O   A U F S   M A U L !***"
-- `ping`: Returns "Pong!"
-
 ## Kwiss
 Starts a kwiss in the channel.
 - `kwiss`: Starts a kwiss. Arguments (in any order) (omittable):
@@ -90,6 +78,18 @@ In `rush` (aka Winner takes it all), the first user who types in the correct ans
 In `points`, the kwiss begins with a registration period where all participants have to register via `!kwiss register`.
 In every round, every participant has to type his answer. In every round, every participant whose answer was correct gets a point.
 At the end of the kwiss, the user who acquired the most points wins.
+
+## Misc
+Provides miscellaneous commands.
+- `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
+- `geck`: Returns a picture of Treeckos
+- `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
+- `liebe`: Returns a Youttube link to provide some love.
+- `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
+- `mud`: Returns "kip!"
+- `mudkip`: Returns a Youtube link to a Mudkip video.
+- `nico`: Returns "***N I C O   A U F S   M A U L !***"
+- `ping`: Returns "Pong!"
 
 ## Number Guessing
 Starts a guessing game.
@@ -112,6 +112,10 @@ For playing a round together it is possible to start a channel game in order to 
 
 ### Single Games
 In this game mode guessing is only possible for one user.
+
+## Timer
+- `identify`: Get the name the bot is using to name you
+- `remindme [x]`: Reminds the author in x seconds with a mention.
 
 
 ***
