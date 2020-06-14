@@ -1,0 +1,16 @@
+Grundsätzlich gilt:
+* Wer nicht mit dem Bot interagiert, über den werden keine Daten gespeichert.
+* Es werden keine passiven Statistiken über Nutzungsverhalten o.ä. geführt. Wir sind hier nicht die Werbemafia.
+* Löschen heißt löschen. Hier wird nichts "als gelöscht markiert", "für spätere Auswertung aufbewahrt" o.ä.
+
+Hier eine Liste, welche Botfunktion wann welche Daten speichert.
+* `!complain`: Die Feedbackfunktion des Bots speichert User-ID, Link zur Feedback-Nachricht (für Kontext) und Inhalt der Feedback-Nachricht. Feedbacks werden i.d.R. unregelmäßig von Botmastern oder Admins gelöscht, wenn diese abgearbeitet werden. Bei der Löschung werden genannte Daten restlos gelöscht.
+* `!backlist`: Diese Admin-Funktion speichert die User-ID von Usern, die auf die Blacklist gesetzt wurden.
+* `!greylist`: Diese Funktion speichert die User-ID von Usern auf der Greylist sowie die Kommandos, für die sie gelistet sind.
+* `!dsc set host`: Speichert die User-ID des als Host gesetzten Users.
+
+Geplant sind:
+* `!kwiss` soll eine Ranked-Funktion mit ewiger Ladder bekommen. Hier werden User-IDs sowie Punktzahl gespeichert.
+
+Dinge, die ausdrücklich _keine_ Userdaten speichern (aber vielleicht den Anschein erwecken, sie würden es tun):
+* Das geplante `!role` bzw. das Rollenmanagement via Reactions.
