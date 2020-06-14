@@ -8,7 +8,7 @@ Hier eine Liste, welche Botfunktion wann welche Daten speichert.
 * `!complain`: Die Feedbackfunktion des Bots speichert User-ID, Link zur Feedback-Nachricht (für Kontext) und Inhalt der Feedback-Nachricht. Feedbacks werden i.d.R. unregelmäßig von Botmastern oder Admins gelöscht, wenn diese abgearbeitet werden. Bei der Löschung werden genannte Daten restlos gelöscht.
 * `!backlist`: Diese Admin-Funktion speichert die User-ID von Usern, die auf die Blacklist gesetzt wurden.
 * `!greylist`: Diese Funktion speichert die User-ID von Usern auf der Greylist sowie die Kommandos, für die sie gelistet sind.
-* `!dsc set host`: Speichert die User-ID des als Host gesetzten Users.
+* `!dsc set host`: Speichert die User-ID des als Host gesetzten Users, damit dieser via `!dsc` bzw. `!dsc info` als Host ausgegeben werden kann.
 
 Geplant sind:
 * `!kwiss` soll eine Ranked-Funktion mit ewiger Ladder bekommen. Hier werden User-IDs sowie Punktzahl gespeichert.
