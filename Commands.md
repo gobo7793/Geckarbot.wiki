@@ -124,3 +124,18 @@ In this game mode guessing is only possible for one user.
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
+
+## Role Management
+- `!role <user> <add|del> <role>`: Adds or removes the role to or from users roles. Only usable for users with corresponding master role. Mods and Botmaster can add/remove all roles including roles which aren't in the role management.
+- `!role add <role_name> [emoji_or_masterrole] [color]`: Creates a new role on the server with the given management data. If an emoji is given, the role will be self-assignable by the users via reaction in the role init message. If a master role is given, a user with the master role can add/remove the role via !role <user> add <role>. If the role already exists, it will be added to the role management with the given data. If role is already in the role management, the management data will be updated. As color a color name like 'blue' can be given or a hexcode like '#0000ff'. Mods and Botmaster only.
+- `!role del <role>`: Deletes the role from the server and role management. Mods and Botmaster only.
+- `!role request <role>`: Pings the roles corresponding master role, that the executing user requests the given role.
+- `!role update [message_content]`: Updates the role management from server data and removes deleted roles from role management. If a message content is given, this message will be used for the role management init message text. Mods and Botmaster only.
+
+## DSC
+Updated commands:
+- `dsc set date <DD.MM.JJJJ> [HH:MM]`: Sets the end date for current phase. Must be a valid date and time. If no time is given, 23:59 will be used. Can only be used by songmaster, admin and botmaster role.
+
+## Timer
+Updated commands:
+- `remindme <x> [message]`: Reminds the author in x seconds. The duration can be set with trailing s for seconds, m for minutes or h for hours. Examples: 5s = 5 seconds, 5m = 5 minutes, 5h = 5 hours.
