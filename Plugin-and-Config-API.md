@@ -133,6 +133,7 @@ For fast access to some special channel and role IDs, there are following additi
 - `DEBUG_CHAN_ID`: Channel ID for channel `bot-interna`
 - `ADMIN_ROLE_ID`: Role ID for role `admin`
 - `BOTMASTER_ROLE_ID`: Role ID for role `botmaster`
+- `FULL_ACCESS_ROLES`: List with role IDs for admin and botmaster
 
 ## Tips, tricks and some notes
 
