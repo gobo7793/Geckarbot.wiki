@@ -58,8 +58,6 @@ Provides management and information commands for DSC
 ## Feedback
 * `complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
 * `redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
-## Bot Management
-* `about`: Prints the credits.
 
 ## Kwiss
 Starts a kwiss in the channel.
