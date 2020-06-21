@@ -10,7 +10,7 @@ The most important at first: The [discord.py Documentation](https://discordpy.re
 - Guessing: Provides a number guessing game
 
 ### For developer:
-Please use Githubs Issue and Pull Request feature. Only commit bugfixes or similar directly to master! For features, please use own branches and create a Pull Request to merge it into master.
+Please use Githubs Issue and Pull Request features. Only commit bugfixes or similar directly to master! For features, please use own branches and create a Pull Request to merge it into master.
 
 If you want to create a feature, please create a Issue and/or assign the Issue to yourself. If you want a feature in an upcoming release, please add the Issue to the Roadmap project for the release. There you can set it in To Do, in Progress and to Done.
 
