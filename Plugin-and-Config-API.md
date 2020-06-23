@@ -104,6 +104,7 @@ The general bot system configuration is accessable via the `Config()` class. The
     "CHAN_IDS": {
         "admin": 0,
         "bot-interna": 0,
+        "announcements": 0,
         "music": 0
     },
     "ROLE_IDS": {
@@ -134,6 +135,10 @@ For fast access to some special channel and role IDs, there are following additi
 - `ADMIN_ROLE_ID`: Role ID for role `admin`
 - `BOTMASTER_ROLE_ID`: Role ID for role `botmaster`
 - `FULL_ACCESS_ROLES`: List with role IDs for admin and botmaster
+
+Some plugins needs following roles or channel ids:
+- DSC: `music` channel id and `songmaster` role id
+- Role Management: `announcements` channel id
 
 ## Tips, tricks and some notes
 
