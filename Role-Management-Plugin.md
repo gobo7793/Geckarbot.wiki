@@ -22,4 +22,5 @@ The init message will be automatically updated on adding or removing a role to/f
 ### Technical notes
 In the role management configuration will be saved:
 - The init message channel id and message id
+- The init message text
 - The role ids of the managed roles and their emojis and mod role ids
