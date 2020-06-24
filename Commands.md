@@ -46,7 +46,7 @@ Users on Greylist can't use the setted commands or bot provided games.
 * `replace` On !update, the bot asks for a confirmation. This is it.
 
 ## Role Management
-Provides the bot role management and self-assignable roles via reactions.
+Provides the bot role management and self-assignable roles via reactions. Further information about the plugin see [the wiki page.](Role-Management-Plugin)
 - `!role <user> <add|del> <role>`: Adds or removes the role to or from users roles. Only usable for users with corresponding mod role. Admins and Botmaster can add/remove all roles including roles which aren't in the role management.
 - `!role add <role_name> [emoji|modrole] [color]`: Creates a new role on the server with the given management data. If an emoji is given, the role will be self-assignable by the users via reaction in the role init message. If a mod role is given, a user with the mod role can add/remove the role via `!role <user> <add|del> <role>`. If the role already exists, it will be added to the role management with the given data. If role is already in the role management, the management data will be updated. As color a color name like 'blue' can be given or a hexcode like '#0000ff'. Admins and Botmaster only.
 - `!role del <role>`: Deletes the role from the server and role management. Admins and Botmaster only.
