@@ -19,4 +19,5 @@ If you want to create a feature, please create a Issue and/or assign the Issue t
 
 **After the Pull Request was confirmed, please add the new features to the current upcoming release notes draft and update the documentation in the wiki!**
 
-- [Plugin and Config API](https://github.com/gobo7793/Geckarbot/wiki/Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
+- [Plugin and Config API](Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
+- [Timer API](#Timer-API)
