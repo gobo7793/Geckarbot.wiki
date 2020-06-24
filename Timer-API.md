@@ -11,14 +11,18 @@ The central data structure when scheduling a job coroutine is the timedict. For 
     "weekday": [int],
     "hour": [hour],
     "minute": [int]
-}```
+}
+```
 
 Not every value has to be set. For example,
-```{
+
+```
+{
     "year": [2055, 2056],
     "monthday": [13],
     "weekday": [5]
-}```
+}
+```
 specifies every Friday 13th in the years 2055 and 2056. The empty dict specifies every single minute. Its granularity ends at minutely intervals.
 
 ## The Job object
