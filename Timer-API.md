@@ -4,7 +4,8 @@ The timer API allows for a periodic or singular coroutine to be scheduled based 
 
 ## Timedict
 The central data structure when scheduling a job coroutine is the timedict. For every time or calendar unit, it contains a list of elements. It is of the following form:
-```{
+```
+{
     "year": [int],
     "month": [int],
     "monthday": [int],
