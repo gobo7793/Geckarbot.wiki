@@ -4,20 +4,20 @@ The timer API allows for a periodic or singular coroutine to be scheduled based 
 
 ## Timedict
 The central data structure when scheduling a job coroutine is the timedict. For every time or calendar unit, it contains a list of elements. It is of the following form:
-`{
-    "year": [int],
-    "month": [int],
-    "monthday": [int],
-    "weekday": [int],
-    "hour": [hour],
-    "minute": [int]
+`{\
+    "year": [int],\
+    "month": [int],\
+    "monthday": [int],\
+    "weekday": [int],\
+    "hour": [hour],\
+    "minute": [int]\
 }`
 
 Not every value has to be set. For example,
-`{
-    "year": [2055, 2056],
-    "monthday": [13],
-    "weekday": [5]
+`{\
+    "year": [2055, 2056],\
+    "monthday": [13],\
+    "weekday": [5]\
 }`
 specifies every Friday 13th in the years 2055 and 2056. The empty dict specifies every single minute. Its granularity ends at minutely intervals.
 
