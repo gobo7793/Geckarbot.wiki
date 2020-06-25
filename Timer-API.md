@@ -17,7 +17,7 @@ The central data structure when scheduling a job coroutine is the timedict. For 
 }
 ```
 
-Not every value has to be set. For example,
+Not every value has to be set. The empty dict specifies every single minute. Its granularity ends at minutely intervals. For example,
 
 ```
 {
@@ -26,7 +26,7 @@ Not every value has to be set. For example,
     "weekday": [5]
 }
 ```
-specifies every Friday 13th in the years 2055 and 2056. The empty dict specifies every single minute. Its granularity ends at minutely intervals.
+specifies every Friday 13th in the years 2055 and 2056.
 
 ## The Job object
 When scheduling a job, the registering function returns a Job object. It has the following attributes and methods:
