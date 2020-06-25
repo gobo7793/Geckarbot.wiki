@@ -36,7 +36,7 @@ When scheduling a job, the registering function returns a Job object. It has the
 * `Job.data` is an opaque value guaranteed to never be overwritten. It can be used to store arbitrary information to be used by the coroutine.
 
 ## Scheduling a job
-`bot.timers.cronjob(coro, timedict, repeat=True)` schedules the coroutine `coro` to be executed according to the specification in `timedict`. `coro` is expected to be a coroutine with the signature `coro(job)`. It will be called with `job` being the Job object that led to its execution.
+`bot.timers.schedule(coro, timedict, repeat=True)` schedules the coroutine `coro` to be executed according to the specification in `timedict`. `coro` is expected to be a coroutine with the signature `coro(job)`. It will be called with `job` being the Job object that led to its execution.
 
 ## Helper functions
 `subsystems.timers.timedict(year=[int], month=[int], monthday=[int], weekday=[int], hour=[int], minute=[int])` returns a timedict with the values you passed to it.
