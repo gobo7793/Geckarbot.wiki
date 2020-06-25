@@ -6,7 +6,7 @@ Timers do not survive bot restarts.
 
 ## Timedict
 The central data structure when scheduling a job coroutine is the timedict. For every time or calendar unit, it contains a list of elements. It is of the following form:
-```
+```python
 {
     "year": [int],
     "month": [int],
@@ -19,7 +19,7 @@ The central data structure when scheduling a job coroutine is the timedict. For 
 
 Not every value has to be set. The empty dict specifies every single minute. Its granularity ends at minutely intervals. For example,
 
-```
+```python
 {
     "year": [2055, 2056],
     "monthday": [13],
