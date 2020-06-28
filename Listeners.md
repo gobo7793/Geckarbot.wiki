@@ -1,6 +1,24 @@
-This feature is under development. It will be available in a future release.
+# Reactions
+The Reactions subsystem allows for listening for reaction changes on a specific message.
 
-The timer API allows for a periodic or singular coroutine to be scheduled based on a time distance or a calendar-oriented schedule.
+## Registering a reaction listener
+`bot.reaction_listener.register(message, coro, data=None)` registers the message `message` for reaction listening. If a reaction event occurs, `coro(event)` is called with `event` being a `BaseReactionEvent` (see below). `coro` is expected to be a coroutine.
+
+## The ReactionEvent objects
+The callback coroutine is called with an event object as its argument that carries information about the reaction event.
+
+If a reaction was added, it is of the type `subsystems.reactions.ReactionAddedEvent`. If a reaction was removed, it is of the type `subsystems.reactions.ReactionRemovedEvent`.
+
+The event object has the following fields:
+* `callback`: A reference to the callback coroutine.
+* `data`: Opaque object that the user specified in the registration process.
+* `user`: User that did the reaction.
+* `member`: Member that did the reaction. If the user is not a member, this is None.
+* `message`: Message that the reaction was added or removed on.
+* `emoji`: The reaction emoji.
+
+# Timers
+The timer subsystem allows for a periodic or singular coroutine to be scheduled based on a time distance or a calendar-oriented schedule.
 
 Timers do not survive bot restarts.
 
