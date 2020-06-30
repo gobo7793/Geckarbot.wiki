@@ -16,6 +16,8 @@ All roles in the role management will be added to the init message with its reac
 ### Removing roles from server
 The command `!role del <role>` can be used. It deletes the role on the server and the role management. If the role is already deleted on the server, the command will fail, because it wants a existing role. Roles which are deleted on the server can be removed from the bot management via `!role update` command. The update command removes all roles from the role management which aren't existing on the server and also removes deleted emojis and updates the reactions and the init message.
 
+If a role should only be removed from role management, but not from server, `!role untrack <role>` can be used.
+
 ### Updating the init message
 The init message will be automatically updated on adding or removing a role to/from server. The bot adds or removes the reactions for the self-assignable roles automatically, so the users can add their reaction easily. The update can be forced via `!role update [message_content]` command. If a message content is given on the update command, the given message will be used as text for the init message.
 
