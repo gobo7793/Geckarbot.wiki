@@ -15,4 +15,4 @@ Geplant sind:
 * `!kwiss` soll eine Ranked-Funktion mit ewiger Ladder bekommen. Hier werden User-IDs sowie Punktzahl gespeichert.
 
 Dinge, die ausdrücklich _keine_ Userdaten speichern (aber vielleicht den Anschein erwecken, sie würden es tun):
-* `!role` bzw. das Rollenmanagement via Reactions.
+* `!role` bzw. das Rollenmanagement via Reactions. Hier werden ausschließlich die IDs der Rollen sowie ihre jeweiligen Emojis und IDs ihrer Modrollen gespeichert. Die weitere Zuweisung bzw. Speicherung, welcher User welche Rolle hat, wird ausschließlich von Discord selbst übernommen.
