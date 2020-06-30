@@ -9,6 +9,7 @@ Hier eine Liste, welche Botfunktion wann welche Daten speichert.
 * `!backlist`: Diese Admin-Funktion speichert die User-ID von Usern, die auf die Blacklist gesetzt wurden.
 * `!greylist`: Diese Funktion speichert die User-ID von Usern auf der Greylist sowie die Kommandos, für die sie gelistet sind.
 * `!dsc set host`: Speichert die User-ID des als Host gesetzten Users, damit dieser via `!dsc` bzw. `!dsc info` als Host ausgegeben werden kann.
+* `!remindme`: Speichert die User-ID und Nachricht des Users, der einen Reminder gestellt hat. Außerdem werden der Channel, in dem der Reminder erstellt wurde, und die Uhrzeit gespeichert, an denen der User erinnert werden soll. Bei abgelaufenen Remindern werden die Daten restlos gelöscht.
 
 Geplant sind:
 * `!kwiss` soll eine Ranked-Funktion mit ewiger Ladder bekommen. Hier werden User-IDs sowie Punktzahl gespeichert.
