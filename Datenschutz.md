@@ -16,3 +16,5 @@ Geplant sind:
 
 Dinge, die ausdrücklich _keine_ Userdaten speichern (aber vielleicht den Anschein erwecken, sie würden es tun):
 * `!role` bzw. das Rollenmanagement via Reactions. Hier werden ausschließlich die IDs der Rollen sowie ihre jeweiligen Emojis und IDs ihrer Modrollen gespeichert. Die weitere Zuweisung bzw. Speicherung, welcher User welche Rolle hat, wird ausschließlich von Discord selbst übernommen.
+
+Unabhängig hiervon gelten weiterhin die [Nutzungsbedingungen](https://discord.com/new/terms) und die [Datenschutzerklärung](https://discord.com/new/privacy) von Discord selbst.
