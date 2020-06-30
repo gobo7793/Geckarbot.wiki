@@ -52,6 +52,7 @@ Provides the bot role management and self-assignable roles via reactions. Furthe
 - `!role del <role>`: Deletes the role from the server and role management. Admins and Botmaster only.
 - `!role request <role>`: Pings the roles corresponding mod role, that the executing user requests the given role.
 - `!role update [message_content]`: Updates the role management from server data and removes deleted roles from role management. If a message content is given, this message will be used for the role management init message text. Admins and Botmaster only.
+- `!role untrack <role>`: Removes the role from the role management, but not from server. Admins and Botmaster only.
 
 ## DSC
 Provides management and information commands for DSC
@@ -99,6 +100,7 @@ Provides miscellaneous commands.
 - `mudkip`: Returns a Youtube link to a Mudkip video.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
 - `ping`: Returns "Pong!"
+- `remindme <duration|DD.MM.YYYY HH:MM|DD.MM. HH:MM|HH:MM|cancel|list> [message|cancel_id]`: Reminds the author in x minutes, hours or days or on a fixed date and/or time or cancels the users reminder with given ids. The duration unit can be set with trailing m for minutes, h for hours or d for days. If none is set, the duration unit is in minutes. Duration example: 5h = 5 hours. If no cancel id is given, all user's reminders will be removed.
 
 ## Number Guessing
 Starts a guessing game.
@@ -125,7 +127,6 @@ In this game mode guessing is only possible for one user.
 ## Testing/Debug
 Some testing and debugging commands.
 - `identify`: Get the name the bot is using to name you
-- `remindme <x> [message]`: Reminds the author in x seconds. The duration can be set with trailing s for seconds, m for minutes or h for hours. Examples: 5s = 5 seconds, 5m = 5 minutes, 5h = 5 hours.
 
 
 ***
