@@ -17,6 +17,9 @@ Commands provided from the bot management core plugin.
 - `plugins`: List all current loaded plugins.
 - `reload [plugin_name]`: Reloads the configuration of the given plugin, or if no plugin given, from all plugins. Can only be used by admin and botmaster role.
 
+### Monitoring
+- `subsys`: Lists registrations on subsystems.
+
 ### Blacklist
 Users on Blacklist can't use any bot provided features.
 - `blacklist list`: Lists all users on the bot blacklist.
