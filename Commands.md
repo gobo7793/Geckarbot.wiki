@@ -47,6 +47,8 @@ Users on Greylist can't use the setted commands or bot provided games.
 * `update check` checks if there is a new version that the bot could be updated to.
 * `update` updates the Bot to the newest version (if available). This includes a shutdown, so be careful. Admins and botmasters only.
 * `replace` On !update, the bot asks for a confirmation. This is it.
+* `restart` Restarts the bot.
+* `shutdown` Stops the bot.
 
 ## Role Management
 Provides the bot role management and self-assignable roles via reactions. Further information about the plugin see [the wiki page.](Role-Management-Plugin)
