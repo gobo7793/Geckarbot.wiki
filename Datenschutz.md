@@ -16,6 +16,6 @@ Geplant sind:
 * `!disable`: Diese (Admin)-Funktion peichert die User-IDs von geblockten Usern und von Usern, für die bestimmte Commands geblockt sind.
 
 Dinge, die ausdrücklich _keine_ Userdaten speichern (aber vielleicht den Anschein erwecken, sie würden es tun):
-* `!role` bzw. das Rollenmanagement via Reactions. Hier werden ausschließlich die IDs der Rollen sowie ihre jeweiligen Emojis und IDs ihrer Modrollen gespeichert. Die weitere Zuweisung bzw. Speicherung, welcher User welche Rolle hat, wird ausschließlich von Discord selbst übernommen.
+* `!role` bzw. das Rollenmanagement via Reactions. Hier werden ausschließlich die IDs der Rollen sowie ihre jeweiligen Emojis und IDs ihrer Modrollen gespeichert. Die weitere Speicherung, welcher User welche Rolle hat, wird ausschließlich von Discord selbst übernommen. Der Bot führt lediglich die Zuweisung der Rollen aus, speichert die User-ID dabei jedoch nicht.
 
 Unabhängig hiervon gelten weiterhin die [Nutzungsbedingungen](https://discord.com/new/terms) und die [Datenschutzerklärung](https://discord.com/new/privacy) von Discord selbst.
