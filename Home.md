@@ -21,3 +21,4 @@ If you want to create a feature, please create a Issue and/or assign the Issue t
 
 - [Plugin and Config API](Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
 - [Listeners](Listeners): Listeners for Reaction handling and Timer scheduling
+- [Ignoring Subsystem](Ignoring Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
