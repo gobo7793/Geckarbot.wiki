@@ -19,7 +19,7 @@ The command `!role del <role>` can be used. It deletes the role on the server an
 If a role should only be removed from role management, but not from server, `!role untrack <role>` can be used.
 
 ### Updating the init message
-The init message will be automatically updated on adding or removing a role to/from server. The bot adds or removes the reactions for the self-assignable roles automatically, so the users can add their reaction easily. The update can be forced via `!role update [message_content]` command. If a message content is given on the update command, the given message will be used as text for the init message.
+The init message will be automatically updated on adding or removing a role to/from server. The bot adds or removes the reactions for the self-assignable roles automatically, so the users can add their reaction easily. Reactions which aren't used for roles are everytime completely removed. The update can be forced via `!role update [message_content]` command. If a message content is given on the update command, the given message will be used as text for the init message.
 
 ### Technical notes
 In the role management configuration will be saved:
