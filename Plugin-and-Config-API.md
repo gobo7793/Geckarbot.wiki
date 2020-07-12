@@ -11,18 +11,21 @@ To provide a plugin, its module file has to be saved in the `plugins` directory.
 ```python
 from Geckarbot import BasePlugin
 
-class Plugin(BasePlugin):
+class Plugin(BasePlugin, name="Testplugin"):
 
     def __init__(self, bot):
         super().__init__(bot)
         bot.register(self)
 ```
 
-The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It defines and provides following functions to Plugins which can be overwritten by Plugins:
+The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It defines and provides following variables and functions to Plugins which can be overwritten by Plugins:
+- `self.bot`: The bot object which is needed for various discord.py functions.
+- `self.can_reload`: Defines if the plugin config can be safely reloaded via the command `!reload <plugin>`. Defaults to false.
 - `default_config(self)`: Provides a default configuration to the Config API if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
+- `get_lang(self)`: Can be used to provide a lang dictionary instead of a lang file, see [Language/Strings](#Languagestrings).
 - `shutdown(self)`: It's called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here. The function has to be a coroutine (async).
 
-The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration.
+The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration. The Plugins are loaded during the `on_ready()` event of the bot directly after connecting to the discord server.
 
 If the Config API can't load the plugins config, the default configuration provided via `default_configuration()` will be used. It should return a dictionary with its default config, or if no default config should be provided, an empty dictionary.
 
@@ -30,19 +33,18 @@ More information about Cogs can be found at [discord.py Documentation](https://d
 
 ### Core plugins
 
-Core plugins are allowed to provide some extra features for other plugins and the bot itself. To provide this, the given feature has to be added to `bot.coredata` dictionary like:
+Core plugins are allowed to provide some extra features for other plugins and the bot itself. Other like normal plugins, core plugins will be loaded before the bot is connecting to the discord server. If some registration functions needs data which the bot can access after connecting to a server only, the registration can't be done directly in the `__init__()` function, but via the `on_ready()` event listeners:
 
 ```python
+class Plugin(BasePlugin, name="Testplugin"):
     def __init__(self, bot):
-        super().__init__()
+        super().__init__(bot)
         bot.register(self)
-        
-        self.blacklist = Blacklist(self)
-        bot.coredata['blacklist'] = self.blacklist
-```
 
-After registration the coreplugin functions can be accessed.
-Note: You can't be sure, that a core plugin has features provided in `bot.coredata`. So check before accessing, if feature is available!
+        @bot.listen()
+        async def on_ready():
+            do_stuff()
+```
 
 ## Config API
 
@@ -73,7 +75,7 @@ file = discord.File(f"{Config().storage_dir(self)}/mimimi.mp3")
 
 ### Language/Strings
 
-The Config API provides a language/string feature to get strings from a stringfile to output it for user in their language. The string file has to be provided in the storage directory of the plugin in a module named lang, like `storage/<pluginname>/lang.py`. The module must have a dictionary also named `lang` where the key is the 2-letter-code of the language. Each key needs also have the strings with its identifier and content:
+The Config API provides a language/string feature to get strings from a stringfile or string dictionary to output it for user in their language. The string file has to be provided in the storage directory of the plugin in a module named lang, like `storage/<pluginname>/lang.py`. The module must have a dictionary also named `lang` where the key is the 2-letter-code of the language. Each key needs also have the strings with its identifier and content:
 
 ```python
 lang = {
@@ -92,6 +94,26 @@ Kicker.de-Tabellenlinks
 >> print(Config().lang(self, 'nico_output', "N I C O"))
 ***N I C O  A U F S   M A U L !***   :right_facing_fist_tone1::cow:
 ```
+
+Instead of a string file a string dictionary can be provided. It must have the same structure as the string file, but the dictionary must not named `lang`. If a string dictionary has to be used for a plugin, it has to be returned via the plugins `get_lang()` function:
+
+```python
+lang = {
+    'en': {
+        'kicker_title': "Kicker.de-Tabellenlinks",
+        'nico_output' : "***{}  A U F S   M A U L !***   :right_facing_fist_tone1::cow:"
+        }
+    }
+
+class Plugin(BasePlugin)
+    ...
+    def get_lang(self):
+        return lang
+```
+
+### Emoji collection
+
+The Config API also provides a emoji collection for the letter based emojis and for success and error marks. It can be accessed via the `Config().EMOJI` dictionary. The success and error emojis also have aliases as `Config().CMDSUCCESS` and `Config().CMDERROR` for faster access likewise for reaction based command answers.
 
 ### Bot system configuration
 
