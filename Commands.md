@@ -20,26 +20,21 @@ Commands provided from the bot management core plugin.
 ### Monitoring
 - `subsys`: Lists registrations on subsystems.
 
-### Blacklist
-Users on Blacklist can't use any bot provided features.
-- `blacklist list`: Lists all users on the bot blacklist.
-- `blacklist add <user>`: Adds the given user to the blacklist. Can only be used by admin and botmaster role.
-- `blacklist del <user>`: Removes the given user from the blacklist.  Can only be used by admin and botmaster role.
-
-### Disabling Commands
-- `dislist`: List all disabled commands.
-- `disable <command> [hours]`: Disables the given command in the channel in which the `!disable` cmd is used. If a positive amount of hours is given, the command will be automated reenabled after that time. Admins and botmasters only.
-- `enable <command>`: Enables the given command in the channel in which the `!enable` cmd is used. Admins and botmasters only.
-
-### Greylist
-Users on Greylist can't use the setted commands or bot provided games.
-- `greylist list`: Lists all users and their games on the bot greylist.
-- `greylist add`: Adds a user or games to the greylist. If no game is given, all supported games will be added on the greylist for the user.
-  - `greylist add <user> [game]`: Adds the given game or all games to users greylist. Can only be used by admin and botmaster role.
-  - `greylist add [game]`: Adds the given game or all games to the greylist of the user who used the command.
-- `greylist del`: Removes a user or games from the greylist. If no game is given, all supported games will be removed from the greylist for the user.
-  - `greylist del <user> [game]`: Removes the given game or all games from users greylist. Can only be used by admin and botmaster role.
-  - `greylist del [game]`: Removes the given game or all games from the greylist of the user who used the command.
+### Ignoring Subsystem
+For all disable commands:
+The time (`[#m|#h|#d|DD.MM.YYYY|HH:MM|DD.MM.YYYY HH:MM|DD.MM. HH:MM]`) can be a fixed date and/or time or a duration after that the command will be auto-removed from the ignore list. The duration unit must be set with trailing m for minutes, h for hours or d for days. If no time is given, the user can't interact with that command unless it will be re-enabled manually.
+If a user wants to interact or command on the blacklist will be used, the bot doesn't response anything, like the command wouldn't exists.
+- `!disable user <user>`: Adds a user to bot's ignore list to block any interaction between the user and the bot. Admins and Botmasters only.
+- `!disable cmd <command>`: Adds a command to bot's ignore list to disable it in current channel. The command name must be the full qualified name of the command without command prefix. If a subcommand should be blocked, the command name must be inside quotation marks like "disable cmd". Admins and Botmasters only.
+- `disable <command> [user] [time]`: Adds a command to users ignore list to disable any interactions between the user and the command.
+To block command usage for the user, the command name must be the full qualified name of the command without command prefix. If a subcommand should be blocked, the command name must be inside quotation marks like "disable cmd".
+To block other interactions than command usage itself, the command must support blocking usage for specific users.
+Users can disable command interactions for themselves only, but Admins and Botmasters also for other users.
+- `!disable list`: Lists all blocked users and commands
+- `!enable user <user>`: Removes a user from bot's ignore list to enable any interaction between the user and the bot. Admins and Botmasters only.
+- `!enable cmd <command>`: Removes a command from bot's ignore list to enable it in current channel. The command name must be the full qualified name of the command without command prefix. If a subcommand should be enabled, the command name must be inside quotation marks like "enable cmd". Admins and Botmasters only.
+- `!enable <command> [user]`: Removes a command from users ignore list to enable any interactions between the user and the command.
+Users can enable command interactions for themselves only, but Admins and Botmasters also for other users.
 
 ### Version control
 * `version` returns the current version the bot is running.
@@ -139,19 +134,3 @@ Some testing and debugging commands.
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
-
-### Ignoring Subsystem
-For all disable commands:
-The time (`[#m|#h|#d|DD.MM.YYYY|HH:MM|DD.MM.YYYY HH:MM|DD.MM. HH:MM]`) can be a fixed date and/or time or a duration after that the command will be auto-removed from the ignore list. The duration unit must be set with trailing m for minutes, h for hours or d for days. If no time is given, the user can't interact with that command unless it will be re-enabled manually.
-If a user wants to interact or command on the blacklist will be used, the bot doesn't response anything, like the command wouldn't exists.
-- `!disable user <user>`: Adds a user to bot's ignore list to block any interaction between the user and the bot. Admins and Botmasters only.
-- `!disable cmd <command>`: Adds a command to bot's ignore list to disable it in current channel. The command name must be the full qualified name of the command without command prefix. If a subcommand should be blocked, the command name must be inside quotation marks like "disable cmd". Admins and Botmasters only.
-- `disable <command> [user] [time]`: Adds a command to users ignore list to disable any interactions between the user and the command.
-To block command usage for the user, the command name must be the full qualified name of the command without command prefix. If a subcommand should be blocked, the command name must be inside quotation marks like "disable cmd".
-To block other interactions than command usage itself, the command must support blocking usage for specific users.
-Users can disable command interactions for themselves only, but Admins and Botmasters also for other users.
-- `!disable list`: Lists all blocked users and commands
-- `!enable user <user>`: Removes a user from bot's ignore list to enable any interaction between the user and the bot. Admins and Botmasters only.
-- `!enable cmd <command>`: Removes a command from bot's ignore list to enable it in current channel. The command name must be the full qualified name of the command without command prefix. If a subcommand should be enabled, the command name must be inside quotation marks like "enable cmd". Admins and Botmasters only.
-- `!enable <command> [user]`: Removes a command from users ignore list to enable any interactions between the user and the command.
-Users can enable command interactions for themselves only, but Admins and Botmasters also for other users.
