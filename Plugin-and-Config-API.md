@@ -113,7 +113,7 @@ class Plugin(BasePlugin)
 
 ### Emoji collection
 
-The Config API also provides a emoji collection for the letter based emojis and for success and error marks. It can be accessed via the `Config().EMOJI` dictionary. The success and error emojis also have aliases as `Config().CMDSUCCESS` and `Config().CMDERROR` for faster access likewise for reaction based command answers.
+The Config API also provides a emoji collection for the letter based emojis and for success and error marks. It can be accessed via the `Config().EMOJI` dictionary. The success and error emojis also have aliases as `Config().CMDSUCCESS` and `Config().CMDERROR` for faster access likewise for reaction based command answers. Theres also a `Config().CMDNOCHANGE` fast access for an emoji if nothing changed during executing a command.
 
 ### Bot system configuration
 
