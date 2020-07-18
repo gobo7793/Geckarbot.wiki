@@ -6,12 +6,10 @@ Grundsätzlich gilt:
 
 Hier eine Liste, welche Botfunktion wann welche Daten speichert.
 * `!complain`: Die Feedbackfunktion des Bots speichert User-ID, Link zur Feedback-Nachricht (für Kontext) und Inhalt der Feedback-Nachricht. Feedbacks werden i.d.R. unregelmäßig von Botmastern oder Admins gelöscht, wenn diese abgearbeitet werden. Bei der Löschung werden genannte Daten restlos gelöscht.
-* `!disable`: Diese (Admin)-Funktion peichert die User-IDs von geblockten Usern und von Usern, für die bestimmte Commands geblockt sind.
+* `!disable`: Diese (Admin)-Funktion speichert die User-IDs von geblockten Usern und von Usern, für die bestimmte Commands geblockt sind.
 * `!dsc set host`: Speichert die User-ID des als Host gesetzten Users, damit dieser via `!dsc` bzw. `!dsc info` als Host ausgegeben werden kann.
 * `!remindme`: Speichert die User-ID und Nachricht des Users, der einen Reminder gestellt hat. Außerdem werden der Channel, in dem der Reminder erstellt wurde, und die Uhrzeit gespeichert, an denen der User erinnert werden soll. Bei abgelaufenen Remindern werden die Daten restlos gelöscht.
-
-Geplant sind:
-* `!kwiss` soll eine Ranked-Funktion mit ewiger Ladder bekommen. Hier werden User-IDs sowie Punktzahl gespeichert.
+* `!kwiss ranked`: Speichert die User-ID aller teilnehmenden Spieler sowie ihre momentane Ladder-Punktzahl.
 
 Dinge, die ausdrücklich _keine_ Userdaten speichern (aber vielleicht den Anschein erwecken, sie würden es tun):
 * `!role` bzw. das Rollenmanagement via Reactions. Hier werden ausschließlich die IDs der Rollen sowie ihre jeweiligen Emojis und IDs ihrer Modrollen gespeichert. Die weitere Speicherung, welcher User welche Rolle hat, wird ausschließlich von Discord selbst übernommen. Der Bot führt lediglich die Zuweisung der Rollen aus, speichert die User-ID dabei jedoch nicht.
