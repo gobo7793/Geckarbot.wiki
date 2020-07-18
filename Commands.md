@@ -76,9 +76,16 @@ Starts a kwiss in the channel.
   - Amount of questions: Any integer (below the limit). Defines the length of the kwiss round.
   - Question database: Currently only `opentdb`.
   - Game mode: `race` or `points` (Currently only `race`). For explanations, see below.
-  - Difficulty: `easy`, `medium` or `hard`
-  - Category: Quiz category. Currently, only one category is supported. If omitted, depends on the channel in which the quiz takes place. For a full list of categories, use `!kwiss categories`.
+  - Difficulty: `any`, `easy`, `medium` or `hard`
+  - Category: Quiz category. Currently, only one category is supported. For 
+a full list of categories, use `!kwiss categories`. Default is `any`.
+  - Ranked: `ranked`. The kwiss counts for the ladder.
+  - Gecki: `gecki`. The bot participates.
+- `kwiss emoji <emoji>`: From now on, the bot uses the emoji `emoji` as a prefix for your name. Leave `emoji` empty to remove the prefix.
 - `kwiss categories`: Prints out a list of all supported categories.
+- `kwiss question`: Prints information about the current question.
+- `kwiss ladder`: Prints the current ranked ladder.
+- `kwiss del <user>`: Removes the user `user` from the ranked ladder. Admins only.
 - Examples: `!kwiss 20 start`, `!kwiss`, `!kwiss math`, `!kwiss 15 points hard`
 
 ### Rush mode
@@ -94,7 +101,7 @@ Provides miscellaneous commands.
 - `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
 - `geck`: Returns a picture of Treeckos
 - `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
-- `liebe`: Returns a Youttube link to provide some love.
+- `liebe`: Returns a Youtube link to provide some love.
 - `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
 - `mud`: Returns "kip!"
 - `mudkip`: Returns a Youtube link to a Mudkip video.
