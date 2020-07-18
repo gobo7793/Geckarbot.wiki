@@ -135,7 +135,8 @@ The general bot system configuration is accessable via the `Config()` class. The
         "songmaster": 0
     },
     "DEBUG_MODE": false,
-    "DEBUG_WHITELIST": [ ]
+    "DEBUG_WHITELIST": [ ],
+    "GOOGLE_API_KEY": ""
 }
 ```
 
@@ -161,6 +162,8 @@ For fast access to some special channel and role IDs, there are following additi
 Some plugins needs following roles or channel ids:
 - DSC: `music` channel id and `songmaster` role id
 - Role Management: `announcements` channel id
+
+If a plugin or command needs direct access to one of Google's APIs, the `GOOGLE_API_KEY` is necessary. A Key can be created at [Googles Dev Console](https://console.developers.google.com/apis/credentials) and must have access to the needed APIs like Google Sheets API.
 
 ## Tips, tricks and some notes
 
