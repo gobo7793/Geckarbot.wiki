@@ -13,7 +13,7 @@
 Commands provided from the bot management core plugin.
 
 ### General
-- `about`: Prints the credits.
+- `about`, `git` or `github`: Prints the credits.
 - `plugins`: List all current loaded plugins.
 - `reload [plugin_name]`: Reloads the configuration of the given plugin, or if no plugin given, from all plugins. Can only be used by admin and botmaster role.
 
@@ -59,6 +59,7 @@ Provides management and information commands for DSC
 - `dsc`: Base command, if no subcommand invoked, `dsc info` will be executed.
 - `dsc info`: Returns base infos about current/next DSC. Displays host and registration file link, on voting phase also the Youtube playlist link. If phase ending date is in past, no date will be displayed.
 - `dsc rules`: Returns the link to the DSC rules file.
+- `dsc winners`: Gets previous DSC winners
 - `dsc set date <DD.MM.JJJJ> [HH:MM]`: Sets the end date for current phase. Must be a valid date and time. If no time is given, 23:59 will be used. Can only be used by songmaster, admin and botmaster role.
 - `dsc set host <user>`: Sets the host of current/next DSC to given user. Can only be used by songmaster, admin and botmaster role.
 - `dsc set state <registration|voting>`: Sets the current DSC phase to registration or voting. Can only be used by songmaster, admin and botmaster role.
@@ -106,6 +107,7 @@ Provides miscellaneous commands.
 - `mud`: Returns "kip!"
 - `mudkip`: Returns a Youtube link to a Mudkip video.
 - `nico`: Returns "***N I C O   A U F S   M A U L !***"
+- `kris`: Replaces the user Kris
 - `ping`: Returns "Pong!"
 - `remindme <duration|DD.MM.YYYY HH:MM|DD.MM. HH:MM|HH:MM|cancel|list> [message|cancel_id]`: Reminds the author in x minutes, hours or days or on a fixed date and/or time or cancels the users reminder with given ids. The duration unit can be set with trailing m for minutes, h for hours or d for days. If none is set, the duration unit is in minutes. Duration example: 5h = 5 hours. If no cancel id is given, all user's reminders will be removed.
 
