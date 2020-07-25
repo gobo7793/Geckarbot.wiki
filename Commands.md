@@ -143,3 +143,15 @@ Some testing and debugging commands.
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
+
+## Custom Commands
+Allows creating and manage custom commands during runtime. To use a custom command, the message must start with the setted prefix for this which must be different from the usual command prefix.
+- `cmd add <cmd_name> <args>`: Adds a custom command. Following wildcards can be used, which will be replaced on using:<br>
+%u: The user who uses the command<br>
+%um: Mentions the user who uses the command<br>
+%n: The nth command argument<br>
+Example: !cmd add test Argument1: %1 from user %u
+- `cmd del <cmd_name>`: Deletes a custom command
+- `cmd list`: Lists all custom commands
+- `cmd prefix <prefix>`: Sets the custom command prefix. Can't be the same like for regular commands.
+- `cmd raw <cmd_name>`: Gets the raw custom command text
