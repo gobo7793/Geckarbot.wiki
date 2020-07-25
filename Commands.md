@@ -151,7 +151,7 @@ Allows creating and manage custom commands during runtime. To use a custom comma
 %um: Mentions the user who uses the command<br>
 %n: The nth command argument<br>
 Example: !cmd add test Argument1: %1 from user %u
-- `cmd del <cmd_name>`: Deletes a custom command
+- `cmd del <cmd_name>`: Deletes a custom command. Admins and Botmasters only.
 - `cmd list`: Lists all custom commands
 - `cmd prefix <prefix>`: Sets the custom command prefix. Can't be the same like for regular commands.
 - `cmd raw <cmd_name>`: Gets the raw custom command text
