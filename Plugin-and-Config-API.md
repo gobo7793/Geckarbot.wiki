@@ -136,7 +136,8 @@ The general bot system configuration is accessable via the `Config()` class. The
     },
     "DEBUG_MODE": false,
     "DEBUG_WHITELIST": [ ],
-    "GOOGLE_API_KEY": ""
+    "GOOGLE_API_KEY": "",
+    "LANG": 'de"
 }
 ```
 
@@ -171,6 +172,8 @@ Some plugins needs following roles or channel ids:
 - Role Management: `announcements` channel id
 
 If a plugin or command needs direct access to one of Google's APIs, the `GOOGLE_API_KEY` is necessary. A Key can be created at [Googles Dev Console](https://console.developers.google.com/apis/credentials) and must have access to the needed APIs like Google Sheets API.
+
+To change the bots output language (as far as supported) the `LANG` key can be used to set the 2-char language code like `en` or `de`.
 
 ## Tips, tricks and some notes
 
