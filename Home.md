@@ -19,6 +19,8 @@ If you want to create a feature, please create a Issue and/or assign the Issue t
 
 **After the Pull Request was confirmed, please add the new features to the current upcoming release notes draft and update the documentation in the wiki!**
 
+All commands must be compliant to the [Command Guidelines](Command-Guidelines).
+
 - [Plugin and Config API](Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
 - [Listeners](Listeners): Listeners for Reaction handling and Timer scheduling
 - [Ignoring Subsystem](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
