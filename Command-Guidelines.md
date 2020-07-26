@@ -10,6 +10,8 @@ If you think, a command violates a rule, please contact the server administratio
 - Commands, on which a user can be affected randomly or by argument, must support blocking passive command usage
 - There is no obligation to explain for Users, who don't give permissions for commands which affects the User.
 
+Regardless of this, the general requirements of server administration still apply.
+
 **German version**
 
 Jedes Bot-Kommando muss folgende Richtlinien einhalten. Wenn es dies nicht tut, wird es entfernt.
@@ -23,3 +25,10 @@ Wenn jemand denkt, dass ein Kommando gegen die Richtlinen verstößt, sind die S
 - Userspezifische Kommandos benötigen die Erlaubnis des jeweiligen Users
 - Kommandos, bei denen ein User zufällig oder über CMD-Argumente betroffen sein kann, müssen die Blockierung von passiven CMD-Nutzungen unterstützen
 - User müssen sich nicht rechtfertigen, wenn ein sie betreffendes Kommando nicht wollen.
+
+Ungedachtet dessen gelten weiterhin die generellen Anforderungen der Serveradministration:
+
+- Möglichkeit zum Blockieren von Usern und Kommandos
+- Keine Nutzung von speziellen Rechten, die nicht von der Serveradministration oder den Usern gewollt werden
+- Admin-Funktionen müssen direkt in den Admin-Channel geloggt werden
+- Admin-Funktionen dürfen nur von Adminis ausgeführt werden können
