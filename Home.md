@@ -24,3 +24,10 @@ All commands must be compliant to the [Command Guidelines](Command-Guidelines).
 - [Plugin and Config API](Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
 - [Listeners](Listeners): Listeners for Reaction handling and Timer scheduling
 - [Ignoring Subsystem](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
+
+Note on our basic structure, that the bot provides a framework to create own plugins which are providing the bots features.
+
+- Plugins are modular files that provide commands for the user. They are completely optional from a technical standpoint.
+- Core plugins are modular files that rely on specific global states in the bot itself or modify the behaviour of all other plugins. They don't have to be optional.
+- Utils are tools that don't require a global state management and can be used by plugins at will. Since plugins rely on them, they are not optional once implemented (and used).
+- Subsystems are tools that require a global state management and can be used by plugins at will. They are not optional and their global state is handled by the bot itself.
