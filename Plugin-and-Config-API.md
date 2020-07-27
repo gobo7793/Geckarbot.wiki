@@ -6,10 +6,10 @@ We differ two types of plugins: Core plugins and regular plugins. Core plugins a
 
 ### Provide and load a plugin
 
-To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a class `Plugin` which inherits from `Geckarbot.BasePlugin` must be defined with the following `__init__` function:
+To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a class `Plugin` which inherits from `base.BasePlugin` must be defined with the following `__init__` function:
 
 ```python
-from Geckarbot import BasePlugin
+from base import BasePlugin
 
 class Plugin(BasePlugin, name="Testplugin"):
 
@@ -18,11 +18,15 @@ class Plugin(BasePlugin, name="Testplugin"):
         bot.register(self)
 ```
 
-The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It defines and provides following variables and functions to Plugins which can be overwritten by Plugins:
+The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It also inherits from `Configurable` which provides following attributes and functions:
+
 - `self.bot`: The bot object which is needed for various discord.py functions.
 - `self.can_reload`: Defines if the plugin config can be safely reloaded via the command `!reload <plugin>`. Defaults to false.
 - `default_config(self)`: Provides a default configuration to the Config API if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
 - `get_lang(self)`: Can be used to provide a lang dictionary instead of a lang file, see [Language/Strings](#Languagestrings).
+
+The `BasePlugin` class itself provides following function:
+
 - `shutdown(self)`: It's called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here. The function has to be a coroutine (async).
 
 The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself on the Plugin API, Config API and the bots Cog list via `bot.register(self)`. During registering, the Config API loads its configuration. The Plugins are loaded during the `on_ready()` event of the bot directly after connecting to the discord server.
@@ -46,9 +50,32 @@ class Plugin(BasePlugin, name="Testplugin"):
             do_stuff()
 ```
 
+## Subsystems
+
+Subsystems are core features provided by the bot itself. To create a subsystem, the subsystem class must be inherit by `base.BaseSubsystem`, which also inherits all attributes and functions from `Configurable`:
+
+```python
+from base import BaseSubsystem
+
+class Ignoring(BaseSubsystem):
+    def __init__(self, bot):
+        super().__init__(bot)
+        Config().plugins.append(PluginSlot(self, True))
+```
+
+As shown, subsystems must append their `PluginSlot` instance byself to `Config().plugins` list to be managed via Config API. Note, that the `PluginSlot` instance for Subsystems must instantiated with `is_subsystems` is set to `True`.
+
+Subsystems must also be added as attribute to the Geckarbot class like:
+```python
+class Geckarbot(commands.Bot):
+    def __init__(self, *args, **kwargs):
+        ...
+        self.ignoring = ignoring.Ignoring(self)
+```
+
 ## Config API
 
-The Config API provides configuration, storage and language/string management for plugins. To access the Config API the plugin has to be registered via the Plugin API. Like mentioned before, during registration on the Plugin API, a plugin will also be registered on the Config API and its config will be loaded from its configuration file.
+The Config API provides configuration, storage and language/string management for plugins, subsystems and every class which inherits from `base.Configurable` and is listed in `Config().plugins` list. To access the Config API the plugin has to be registered via the Plugin API. Like mentioned before, during registration on the Plugin API, a plugin will also be registered on the Config API and its config will be loaded from its configuration file.
 
 The configuration for a plugin is provided as a dictionary.
 
