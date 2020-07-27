@@ -155,3 +155,6 @@ Example: !cmd add test Argument1: %1 from user %u
 - `cmd list`: Lists all custom commands
 - `cmd prefix <prefix>`: Sets the custom command prefix. Can't be the same like for regular commands.
 - `cmd raw <cmd_name>`: Gets the raw custom command text
+
+## Misc
+- `werwars`: Shows who is bullying other users in the last 30 minutes in the current channel. Supports ignore list. Alias: `wermobbtgerade`
