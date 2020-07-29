@@ -66,6 +66,10 @@ Provides management and information commands for DSC
 - `dsc set status [message]`: Sets a status message for additional informations. To remove give no message. Can only be used by songmaster, admin and botmaster role.
 - `dsc set yt`: Sets the Youtube playlist link. Can only be used by songmaster, admin and botmaster role.
 
+## Wer bin ich
+- `werbinich`: Startet ein neues Wer-bin-ich-Spiel. Nach einer Registrierungsphase via Reactions ordnet der Bot jedem Spieler einen anderen zu und fordert dann alle Spieler per PN auf, für ihren zugeordneten Spieler einen Namen zu nennen. Haben alle Spieler dies getan, tut der Bot allen Spielern die Liste der ausgewählten Namen (mit Ausnahme des jeweiligen Spielers) kund, auf dass ein Spiel beginnen kann. Für die Auswahlphase gibt es keinen Timeout o.ä.
+- `werbinich status`: Status des momentan laufenden Spiels, insbesondere Nennung aller Spieler, die noch keinen Namen genannt haben.
+- `werbinich stop`: Stoppt das momentan laufende Spiel.
 ## Feedback
 * `complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
 * `redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
