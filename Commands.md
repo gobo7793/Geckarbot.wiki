@@ -158,3 +158,25 @@ Example: !cmd add test Argument1: %1 from user %u
 
 ## Misc
 - `werwars`: Shows who is bullying other users in the last 30 minutes in the current channel. Supports ignore list. Alias: `wermobbtgerade`
+
+## Spaetzle
+Provides management and information commands for the Spaetzle-Tippspiel
+- `spaetzle duel <user>`: Displays the score and predictions of the user's duel.
+- `spaetzle duels <league>`: Displays the scores of all duels in the specified league.
+- `spaetzle duels`: Displays the scores of the duels of the observed users.
+- `spaetzle info`: Shows an info message.
+- `spaetzle link`: Returns a link to the spreadsheet.
+- `spaetzle matches`: Displays the matches of the current matchday.
+- `spaetzle table <league>`: Displays the table of the specified league.
+- `spaetzle table <user>`: Displays a section of the table around user's position
+
+### Observation
+Users can be marked for observation to be displayed in `spaetzle duels`.
+- `spaetzle observe list`: Returns a list of users currently observed.
+- `spaetzle observe add <user>`: Adds a user to the observation.
+- `spaetzle observe remove <user>`: Removes a user from the observation.
+
+### User linking
+Discord users can link themselves to a specific participant of the Spaetzle-Tippspiel. Linked user don't have to explicitly name their own participant when calling `spaetzle duel` or `spaetzle table`.
+- `spaetzle user <participant>`: Links the discord user to the Spaetzle-participant
+- `spaetzle user`: Removes the linking.
