@@ -10,6 +10,8 @@ Hier eine Liste, welche Botfunktion wann welche Daten speichert.
 * `!dsc set host`: Speichert die User-ID des als Host gesetzten Users, damit dieser via `!dsc` bzw. `!dsc info` als Host ausgegeben werden kann.
 * `!remindme`: Speichert die User-ID und Nachricht des Users, der einen Reminder gestellt hat. Außerdem werden der Channel, in dem der Reminder erstellt wurde, und die Uhrzeit gespeichert, an denen der User erinnert werden soll. Bei abgelaufenen Remindern werden die Daten restlos gelöscht.
 * `!kwiss ranked`: Speichert die User-ID aller teilnehmenden Spieler sowie ihre momentane Ladder-Punktzahl.
+* `!bugscore <user>`: Speichert die User-ID und erhöht den Bugscore-Zähler.
+* `!spaetzle user`: Speichert die User-ID und den zugeordneten Spätzle-Teilnehmer.
 
 Dinge, die ausdrücklich _keine_ Userdaten speichern (aber vielleicht den Anschein erwecken, sie würden es tun):
 * `!role` bzw. das Rollenmanagement via Reactions. Hier werden ausschließlich die IDs der Rollen sowie ihre jeweiligen Emojis und IDs ihrer Modrollen gespeichert. Die weitere Speicherung, welcher User welche Rolle hat, wird ausschließlich von Discord selbst übernommen. Der Bot führt lediglich die Zuweisung der Rollen aus, speichert die User-ID dabei jedoch nicht.
