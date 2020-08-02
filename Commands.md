@@ -70,6 +70,8 @@ Provides management and information commands for DSC
 - `werbinich`: Startet ein neues Wer-bin-ich-Spiel. Nach einer Registrierungsphase via Reactions ordnet der Bot jedem Spieler einen anderen zu und fordert dann alle Spieler per PN auf, für ihren zugeordneten Spieler einen Namen zu nennen. Haben alle Spieler dies getan, tut der Bot allen Spielern die Liste der ausgewählten Namen (mit Ausnahme des jeweiligen Spielers) kund, auf dass ein Spiel beginnen kann. Für die Auswahlphase gibt es keinen Timeout o.ä.
 - `werbinich status`: Status des momentan laufenden Spiels, insbesondere Nennung aller Spieler, die noch keinen Namen genannt haben.
 - `werbinich stop`: Stoppt das momentan laufende Spiel.
+- `werbinich spoiler`: Zuschauer-Kommando, mit dem diese das letzte Spiel erfragen können.
+
 ## Feedback
 * `complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
 * `redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
@@ -141,13 +143,6 @@ In this game mode guessing is only possible for one user.
 Some testing and debugging commands.
 - `identify`: Get the name the bot is using to name you
 
-
-***
-
-
-# Future Releases
-Note: Commands listed here for future releases are not final. Subject to change.
-
 ## Custom Commands
 Allows creating and manage custom commands during runtime. To use a custom command, the message must start with the setted prefix for this which must be different from the usual command prefix.
 - `cmd add <cmd_name> <args>`: Adds a custom command. Following wildcards can be used, which will be replaced on using:<br>
@@ -184,3 +179,12 @@ Users can be marked for observation to be displayed in `spaetzle duels`.
 Discord users can link themselves to a specific participant of the Spaetzle-Tippspiel. Linked user don't have to explicitly name their own participant when calling `spaetzle duel` or `spaetzle table`.
 - `spaetzle user <participant>`: Links the discord user to the Spaetzle-participant
 - `spaetzle user`: Removes the linking.
+
+
+
+
+***
+
+
+# Future Releases
+Note: Commands listed here for future releases are not final. Subject to change.
