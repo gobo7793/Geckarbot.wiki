@@ -107,6 +107,7 @@ At the end of the kwiss, the user who has acquired the most points wins.
 Provides miscellaneous commands.
 - `dice [NumberOfSides] [NumberOfDices]`: Rolls NumberOfDices dices with NumberOfSides sides and returns the result
 - `geck`: Returns a picture of Treeckos
+- `keysmash`: Returns random keysmash.
 - `kicker`: Returns the kicker tables for Bundesliga, 2. Bundesliga, 3. Liga and Austrian Bundesliga.
 - `liebe`: Returns a Youtube link to provide some love.
 - `mimimi`: Provides a mp3 file that plays the sound of "mimimi"
