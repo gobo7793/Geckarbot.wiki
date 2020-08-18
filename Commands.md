@@ -114,6 +114,7 @@ Provides miscellaneous commands.
 - `mud`: Returns "kip!"
 - `mudkip`: Returns a Youtube link to a Mudkip video.
 - `remindme <duration|DD.MM.YYYY HH:MM|DD.MM. HH:MM|HH:MM|cancel|list> [message|cancel_id]`: Reminds the author in x minutes, hours or days or on a fixed date and/or time or cancels the users reminder with given ids. The duration unit can be set with trailing m for minutes, h for hours or d for days. If none is set, the duration unit is in minutes. Duration example: 5h = 5 hours. If no cancel id is given, all user's reminders will be removed.
+- `werwars`: Shows who is bullying other users in the last 30 minutes in the current channel. Supports ignore list. Alias: `wermobbtgerade`
 
 ## Number Guessing
 Starts a guessing game.
@@ -152,9 +153,6 @@ Example: !cmd add test Argument1: %1 from user %u
 - `cmd list`: Lists all custom commands
 - `cmd prefix <prefix>`: Sets the custom command prefix. Can't be the same like for regular commands.
 - `cmd raw <cmd_name>`: Gets the raw custom command text
-
-## Misc
-- `werwars`: Shows who is bullying other users in the last 30 minutes in the current channel. Supports ignore list. Alias: `wermobbtgerade`
 
 ## Spaetzle
 Provides management and information commands for the Spaetzle-Tippspiel
