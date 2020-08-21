@@ -30,10 +30,10 @@ If a user wants to interact or command on the blacklist will be used, the bot do
 To block command usage for the user, the command name must be the full qualified name of the command without command prefix. If a subcommand should be blocked, the command name must be inside quotation marks like "disable cmd".
 To block other interactions than command usage itself, the command must support blocking usage for specific users.
 Users can disable command interactions for themselves only, but Admins and Botmasters also for other users.
-- `!disable list`: Lists all blocked users and commands
-- `!enable user <user>`: Removes a user from bot's ignore list to enable any interaction between the user and the bot. Admins and Botmasters only.
-- `!enable cmd <command>`: Removes a command from bot's ignore list to enable it in current channel. The command name must be the full qualified name of the command without command prefix. If a subcommand should be enabled, the command name must be inside quotation marks like "enable cmd". Admins and Botmasters only.
-- `!enable <command> [user]`: Removes a command from users ignore list to enable any interactions between the user and the command.
+- `disable list`: Lists all blocked users and commands
+- `enable user <user>`: Removes a user from bot's ignore list to enable any interaction between the user and the bot. Admins and Botmasters only.
+- `enable cmd <command>`: Removes a command from bot's ignore list to enable it in current channel. The command name must be the full qualified name of the command without command prefix. If a subcommand should be enabled, the command name must be inside quotation marks like "enable cmd". Admins and Botmasters only.
+- `enable <command> [user]`: Removes a command from users ignore list to enable any interactions between the user and the command.
 Users can enable command interactions for themselves only, but Admins and Botmasters also for other users.
 
 ### Version control
@@ -60,9 +60,10 @@ Provides management and information commands for DSC
 - `dsc info`: Returns base infos about current/next DSC. Displays host and registration file link, on voting phase also the Youtube playlist link. If phase ending date is in past, no date will be displayed.
 - `dsc rules`: Returns the link to the DSC rules file. Alias: `dsc regeln`.
 - `dsc winners`: Gets previous DSC winners
+- `dsc set config`: Gets or sets general config values for the plugin.
 - `dsc set date <DD.MM.JJJJ> [HH:MM]`: Sets the end date for current phase. Must be a valid date and time. If no time is given, 23:59 will be used. Can only be used by songmaster, admin and botmaster role.
 - `dsc set host <user>`: Sets the host of current/next DSC to given user. Can only be used by songmaster, admin and botmaster role.
-- `set points`: Sets the point list for the current voting system. Points can be set like "12-10-..." or "12 10 ...", which will be converted to the first.
+- `dsc set points`: Sets the point list for the current voting system. Points can be set like "12-10-..." or "12 10 ...", which will be converted to the first.
 - `dsc set state <registration|voting>`: Sets the current DSC phase to registration or voting. Can only be used by songmaster, admin and botmaster role.
 - `dsc set status [message]`: Sets a status message for additional informations. To remove give no message. Can only be used by songmaster, admin and botmaster role.
 - `dsc set yt`: Sets the Youtube playlist link. Can only be used by songmaster, admin and botmaster role.
@@ -195,7 +196,7 @@ Adds, list or removes a custom command. Custom commands can be added and removed
 %a: Alias for %1*<br>
 Supports /me. Custom commands must be compliant to the general command guidelines, which can be accessed via !cmd guidelines.
 Example: !cmd add test Argument1: %1 from user %u
-- `cmd del <cmd_name> [text_id]`: Deletes a custom command or one of its output texts. To delete a output text, the ID of the text must be given. The IDs and creator can be get via !cmd info <command>.Only the original command creator or admins can delete commands or its texts.
+- `cmd del <cmd_name> [text_id]`: Deletes a custom command or one of its output texts. If the last output text was deleted, the whole command will be removed. To delete a output text, the ID of the text must be given. The IDs and creator can be get via !cmd info <command>.Only the original command creator or admins can delete commands or its texts.
 - `cmd guidelines`: Returns the link to the general command guidelines
 - `cmd info <cmd_name>`: Gets full info about a command
 - `cmd list [full]`: Lists all custom commands
