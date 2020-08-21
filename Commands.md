@@ -60,10 +60,10 @@ Provides management and information commands for DSC
 - `dsc info`: Returns base infos about current/next DSC. Displays host and registration file link, on voting phase also the Youtube playlist link. If phase ending date is in past, no date will be displayed.
 - `dsc rules`: Returns the link to the DSC rules file. Alias: `dsc regeln`.
 - `dsc winners`: Gets previous DSC winners
-- `dsc set config`: Gets or sets general config values for the plugin.
+- `dsc set config`: Gets or sets general config values for the plugin. Can only be used by songmaster, admin and botmaster role.
 - `dsc set date <DD.MM.JJJJ> [HH:MM]`: Sets the end date for current phase. Must be a valid date and time. If no time is given, 23:59 will be used. Can only be used by songmaster, admin and botmaster role.
 - `dsc set host <user>`: Sets the host of current/next DSC to given user. Can only be used by songmaster, admin and botmaster role.
-- `dsc set points`: Sets the point list for the current voting system. Points can be set like "12-10-..." or "12 10 ...", which will be converted to the first.
+- `dsc set points`: Sets the point list for the current voting system. Points can be set like "12-10-..." or "12 10 ...", which will be converted to the first. Can only be used by songmaster, admin and botmaster role.
 - `dsc set state <registration|voting>`: Sets the current DSC phase to registration or voting. Can only be used by songmaster, admin and botmaster role.
 - `dsc set status [message]`: Sets a status message for additional informations. To remove give no message. Can only be used by songmaster, admin and botmaster role.
 - `dsc set yt`: Sets the Youtube playlist link. Can only be used by songmaster, admin and botmaster role.
