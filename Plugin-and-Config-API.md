@@ -194,7 +194,7 @@ The general bot system configuration is accessable via the `Config` class. The g
     "DEBUG_MODE": false,
     "DEBUG_WHITELIST": [ ],
     "GOOGLE_API_KEY": "",
-    "LANG": 'de"
+    "LANG": "de"
 }
 ```
 
