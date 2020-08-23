@@ -1,8 +1,8 @@
-The Geckarbot is a modular Bot. Each command and functionality is provided by plugins. Each plugin is loaded via the Plugin API. To manage configurations for plugins there's also a Config API to provide loading and saving different configurations for different plugins.
+The Geckarbot is a modular Bot. Each command and functionality is provided by plugins. Each plugin is loaded via the Plugin API. To manage configurations for plugins there's also a Data API to provide loading and saving different configurations for different plugins.
 
 ## Basic structure
 
-Our basic structure provides four types of components besides the bot kernel which contains the Plugin and Config APIs:
+Our basic structure provides four types of components besides the bot kernel which contains the Plugin and Data APIs:
 
 - Plugins are modular files that provide commands for the user. They are completely optional from a technical standpoint.
 - Core plugins are modular files that rely on specific global states in the bot itself or modify the behaviour of all other plugins. They don't have to be optional.
@@ -15,12 +15,12 @@ Like described, we differ two types of plugins: Core plugins and regular plugins
 
 ### General
 
-When the bot is starting, following things happens in this order:
+When the bot is starting, the following things happens in this order:
 
-1. Load bots general config from geckarbot.json
+1. Load the bot's general config from geckarbot.json
 2. Load pre bot initializing injections
 3. Load logging setup
-4. Initialize Bot object including initializing Subsystems and Config API
+4. Initialize Bot object including initializing Subsystems and Data API
 2. Load post bot initializing injections
 5. Load core plugins
 6. Start Bot including connecting to discord server
@@ -52,7 +52,10 @@ The `BasePlugin` class defines the Plugin class as a discord.py Cog which can de
 
 The `BasePlugin` class itself provides following function:
 
-- `shutdown(self)`: It's called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here. The function has to be a coroutine (async).
+- `shutdown(self)`: Coroutine that is called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here.
+- `command_help(self, ctx, command)`: This coroutine is called when a `!help` command is executed that concerns a command that originated from this plugin. Override this to handle help commands yourself. If you want to resume the default help command handling, raise `base.NotFound`.
+- `command_help_string(self, command)`: Override this method to return a custom help string for command `command` that is determined at runtime (e.g. for localization).
+- `command_description_string(self, command)`: Override this method to return a custom description string for command `command` that is determined at runtime (e.g. for localization).
 
 The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself via `bot.register(self)`. The register process has following states:
 
@@ -80,7 +83,7 @@ class Plugin(BasePlugin, name="Testplugin"):
         return ConfigurableType.COREPLUGIN
 ```
 
-Since core plugins also inherits from BasePlugin they have to overwrite the `get_configurable_type()` method to return `ConfigurableType.COREPLUGIN` which will be used by the Config API.
+Since core plugins also inherits from BasePlugin they have to overwrite the `get_configurable_type()` method to return `ConfigurableType.COREPLUGIN` which will be used by the Data API.
 
 ## Subsystems
 
@@ -95,7 +98,7 @@ class Ignoring(BaseSubsystem):
         bot.plugins.append(ConfigurableContainer(self))
 ```
 
-If a subsystem has a config or a storage that is needed to manage by the Config API it has to create a `ConfigurableContainer` object and append it to the bots plugin list by itself.
+If a subsystem has a config or a storage that is needed to manage by the Data API it has to create a `ConfigurableContainer` object and append it to the bots plugin list by itself.
 
 Subsystems must also be added to the Geckarbot class like:
 
@@ -106,13 +109,13 @@ class Geckarbot(commands.Bot):
         self.ignoring = ignoring.Ignoring(self)
 ```
 
-## Config API
+## Data API
 
-The Config API provides configuration, storage and language/string management for plugins, subsystems and every class which inherits from `base.Configurable` and is listed in `bot.plugins` list. To access the Config API the plugin has to be registered via the Plugin API. Like mentioned before, during registration on the Plugin API, a plugin will also be registered on the Config API and its config will be loaded from its configuration file.
+The Data API provides configuration, storage and language/string management for plugins, subsystems and every class which inherits from `base.Configurable` and is listed in `bot.plugins` list. To access the Data API the plugin has to be registered via the Plugin API. Like mentioned before, during registration on the Plugin API, a plugin will also be registered on the Data API and its config will be loaded from its configuration file.
 
-The configuration or storage for a plugin is provided as dictionaries, so the raw data provided by the Config API has to be converted by the plugin itself if needed on saving/loading.
+The configuration or storage for a plugin is provided as dictionaries, so the raw data provided by the Data API has to be converted by the plugin itself if needed on saving/loading.
 
-The Config API inside the module `conf`provides two classes for saving the plugins configuration:
+The Data API inside the module `conf` provides two classes for saving the plugins configuration:
 
 - `Config` for general plugin config
 - `Storage` for data which will be created by the plugin during runtime
@@ -134,7 +137,7 @@ file = discord.File(f"{Config.resource_dir(self)}/treecko.jpg")
 
 ### Lang
 
-The Config API provides a language/string feature to get strings from a stringfile or string dictionary to output it for user in their language. The string file has to be provided as json in `lang/<pluginname>.json`. The basic structure contains the 2-digit-code of the provided language as keys and for each language a dictionary containing the actual strings:
+The Data API provides a language/string feature to get strings from a stringfile or string dictionary to output it for user in their language. The string file has to be provided as json in `lang/<pluginname>.json`. The basic structure contains the 2-digit-code of the provided language as keys and for each language a dictionary containing the actual strings:
 
 ```json
 {
@@ -176,7 +179,7 @@ The `Lang` class also provides a emoji collection for the letter based emojis an
 
 ### Bot system configuration
 
-The general bot system configuration is accessable via the `Config` class. The general data is loaded from `config/geckarbot.json`:
+The general bot system configuration is accessible via the `Config` class. The general data is loaded from `config/geckarbot.json`:
 
 ```json
 {
@@ -238,4 +241,4 @@ To fast access without typing `Config.get(self)['config_key']` (or for Storage) 
         return Config().get(self)['a']
 ```
 
-If a plugin manages it's configuration by itself or must convert the configuration or storage provided by the Config API, a `load()` and/or `save()` method can be used and called on plugin initialization or on saving data.
+If a plugin manages it's configuration by itself or must convert the configuration or storage provided by the Data API, a `load()` and/or `save()` method can be used and called on plugin initialization or on saving data.
