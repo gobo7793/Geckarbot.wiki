@@ -18,7 +18,7 @@ The default categories are:
 
 ### `HelpCategory`
 The most customizable way to handle the category of your plugin is by using an instance of `subsystems.help.HelpCategory`. The signature is as follows:
-```
+```python
 HelpCategory(name, description=str, order=CategoryOrder)
 ```
 * `name` is the category name.
