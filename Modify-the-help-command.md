@@ -4,7 +4,7 @@ If the `help` command is executed without arguments, it displays the available c
 `category` can be a string, an instance of `subsystems.help.DefaultCategories` or an instance of `subsystems.help.HelpCategory`.
 `category_desc` is a string that is only evaluated if `category` is a string as well.
 
-### `String`
+### String
 If `category` is passed as a string, it is converted into a simple `HelpCategory` automatically. If `category_desc` is passed as well, it is used as the description of the category.
 **Note:** For localization reasons, this method is the most unreliable. Do not use it for category coordination with other plugins.
 
