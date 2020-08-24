@@ -187,8 +187,7 @@ The general bot system configuration is accessible via the `Config` class. The g
     "SERVER_ID": 0,
     "CHAN_IDS": {
         "admin": 0,
-        "bot-interna": 0,
-        "announcements": 0
+        "bot-interna": 0
     },
     "ROLE_IDS": {
         "admin": 0,
@@ -222,9 +221,6 @@ For fast access to some special channel and role IDs, there are following additi
 For debugging purposes there are following configuration keys:
 - `DEBUG_MODE`: For debugging, if `true` print debug output like full exception trace to console instead of a shorter version to `bot-interna` channel
 - `DEBUG_WHITELIST`: Only affected if `DEBUG_MODE` is `true`, provides a list of the IDs of the only users, the bot should react
-
-Some plugins needs following roles or channel ids:
-- Role Management: `announcements` channel id
 
 If a plugin or command needs direct access to one of Google's APIs, the `GOOGLE_API_KEY` is necessary. A Key can be created at [Googles Dev Console](https://console.developers.google.com/apis/credentials) and must have access to the needed APIs like Google Sheets API. The API key can be used to get data only, for writing data OAuth credentials are neccessary.
 
