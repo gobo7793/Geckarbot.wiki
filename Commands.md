@@ -54,6 +54,22 @@ Provides the bot role management and self-assignable roles via reactions. Furthe
 - `!role update [message_content]`: Updates the role management from server data and removes deleted roles from role management. If a message content is given, this message will be used for the role management init message text. Before using the role management, the channel must be set via `!role update channel=<channel>`. Admins and Botmaster only.
 - `!role untrack <role>`: Removes the role from the role management, but not from server. Admins and Botmaster only.
 
+## Custom Commands
+Adds, list or removes a custom command. Custom commands can be added and removed in runtime. To use a custom command, the message must start with the setted prefix, which can be returned using the prefix subcommand.
+- `cmd add <cmd name> <text...>`: Adds a custom command or a new output text for an existing command. Following wildcards can be used, which will be replaced on using:<br>
+%u: The user who uses the command<br>
+%um: Mentions the user who uses the command<br>
+%n: The nth command argument<br>
+%n*: The nth and all following arguments<br>
+%a: Alias for %1*<br>
+Supports /me. Custom commands must be compliant to the general command guidelines, which can be accessed via !cmd guidelines.
+Example: !cmd add test Argument1: %1 from user %u
+- `cmd del <cmd_name> [text_id]`: Deletes a custom command or one of its output texts. If the last output text was deleted, the whole command will be removed. To delete a output text, the ID of the text must be given. The IDs and creator can be get via !cmd info <command>.Only the original command creator or admins can delete commands or its texts.
+- `cmd guidelines`: Returns the link to the general command guidelines
+- `cmd info <cmd_name>`: Gets full info about a command
+- `cmd list [full]`: Lists all custom commands
+- `cmd prefix [new_prefix]`: Returns or sets the custom command prefix. Only admins and botmasters can set a new prefix which mustn't be the same like for regular commands.
+
 ## DSC
 Provides management and information commands for DSC
 - `dsc`: Base command, if no subcommand invoked, `dsc info` will be executed.
@@ -143,18 +159,6 @@ In this game mode guessing is only possible for one user.
 Some testing and debugging commands.
 - `identify`: Get the name the bot is using to name you
 
-## Custom Commands
-Allows creating and manage custom commands during runtime. To use a custom command, the message must start with the setted prefix for this which must be different from the usual command prefix.
-- `cmd add <cmd_name> <args>`: Adds a custom command. Following wildcards can be used, which will be replaced on using:<br>
-%u: The user who uses the command<br>
-%um: Mentions the user who uses the command<br>
-%n: The nth command argument<br>
-Example: !cmd add test Argument1: %1 from user %u
-- `cmd del <cmd_name>`: Deletes a custom command. Admins and Botmasters only.
-- `cmd list`: Lists all custom commands
-- `cmd prefix <prefix>`: Sets the custom command prefix. Can't be the same like for regular commands.
-- `cmd raw <cmd_name>`: Gets the raw custom command text
-
 ## Spaetzle
 Provides management and information commands for the Spaetzle-Tippspiel
 - `spaetzle duel <user>`: Displays the score and predictions of the user's duel.
@@ -185,19 +189,3 @@ Discord users can link themselves to a specific participant of the Spaetzle-Tipp
 
 # Future Releases
 Note: Commands listed here for future releases are not final. Subject to change.
-
-## Custom CMDs
-Adds, list or removes a custom command. Custom commands can be added and removed in runtime. To use a custom command, the message must start with the setted prefix, which can be returned using the prefix subcommand.
-- `cmd add <cmd name> <text...>`: Adds a custom command or a new output text for an existing command. Following wildcards can be used, which will be replaced on using:<br>
-%u: The user who uses the command<br>
-%um: Mentions the user who uses the command<br>
-%n: The nth command argument<br>
-%n*: The nth and all following arguments<br>
-%a: Alias for %1*<br>
-Supports /me. Custom commands must be compliant to the general command guidelines, which can be accessed via !cmd guidelines.
-Example: !cmd add test Argument1: %1 from user %u
-- `cmd del <cmd_name> [text_id]`: Deletes a custom command or one of its output texts. If the last output text was deleted, the whole command will be removed. To delete a output text, the ID of the text must be given. The IDs and creator can be get via !cmd info <command>.Only the original command creator or admins can delete commands or its texts.
-- `cmd guidelines`: Returns the link to the general command guidelines
-- `cmd info <cmd_name>`: Gets full info about a command
-- `cmd list [full]`: Lists all custom commands
-- `cmd prefix [new_prefix]`: Returns or sets the custom command prefix. Only admins and botmasters can set a new prefix which mustn't be the same like for regular commands.
