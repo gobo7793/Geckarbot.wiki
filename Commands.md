@@ -51,7 +51,7 @@ Provides the bot role management and self-assignable roles via reactions. Furthe
 - `!role add <role_name> [emoji|modrole] [color]`: Creates a new role on the server with the given management data. If an emoji is given, the role will be self-assignable by the users via reaction in the role init message. If a mod role is given, a user with the mod role can add/remove the role via `!role <user> <add|del> <role>`. If the role already exists, it will be added to the role management with the given data. If role is already in the role management, the management data will be updated. As color a color name like 'blue' can be given or a hexcode like '#0000ff'. Admins and Botmaster only.
 - `!role del <role>`: Deletes the role from the server and role management. Admins and Botmaster only.
 - `!role request <role>`: Pings the roles corresponding mod role, that the executing user requests the given role.
-- `!role update [message_content]`: Updates the role management from server data and removes deleted roles from role management. If a message content is given, this message will be used for the role management init message text. Admins and Botmaster only.
+- `!role update [message_content]`: Updates the role management from server data and removes deleted roles from role management. If a message content is given, this message will be used for the role management init message text. Before using the role management, the channel must be set via `!role update channel=<channel>`. Admins and Botmaster only.
 - `!role untrack <role>`: Removes the role from the role management, but not from server. Admins and Botmaster only.
 
 ## DSC
