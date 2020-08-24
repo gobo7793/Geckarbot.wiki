@@ -90,6 +90,22 @@ Provides management and information commands for DSC
 - `werbinich stop`: Stoppt das momentan laufende Spiel.
 - `werbinich spoiler`: Zuschauer-Kommando, mit dem diese das letzte Spiel erfragen können.
 
+## DSC
+Provides management and information commands for NFL Fantasy Leagues
+- `fantasy`: Base command, if no subcommand invoked, `fantasy info` will be executed.
+- `fantasy info`: Get information about the NFL Fantasy Game
+- `fantasy status`: Get the current information about the current fantasy state
+- `fantasy link`: Get the link to the Fantasy Leagues
+- `fantasy set config`: Gets or sets general config values for the plugin. Can only be used by manager role, admin and botmaster role.
+- `fantasy set date <DD.MM.JJJJ> [HH:MM]`: Sets the end date and time for all the phases. If no time is given, 23:59 will be used.. Can only be used by manager role, admin and botmaster role.
+- `fantasy set del <number>`: Removes league #. Can only be used by manager role, admin and botmaster role.
+- `fantasy set comm <number> <commissioner>`: Sets the commissioner for the league #. Can only be used by manager role, admin and botmaster role.
+- `fantasy set state <sign_up|predraft|preseason|regular|postseason|finished>`: Sets the Fantasy state. Possible states: Sign_Up, Predraft, Preseason, Regular, Postseason, Finished. Can only be used by manager role, admin and botmaster role.
+- `fantasy set status [message]`: Sets a status message for additional information. To remove give no message.
+- `fantasy set orga <organisator>`: Sets the Fantasy Organisator. Can only be used by manager role, admin and botmaster role.
+- `fantasy set datalink <link>`: Sets the link for the Players Database. Can only be used by manager role, admin and botmaster role.
+- `fantasy set link <number> <link>`: Sets the link for the league #. If the league doesn't exist, a new league will be added. Can only be used by manager role, admin and botmaster role.
+
 ## Feedback
 * `complain message` delivers a feedback `message`. The admins and botmasters can then read the accumulated feedback. The bot saves the feedback author, the message and a link to the message for context.
 * `redact [del x]` returns the accumulated feedback. Use `del x` to delete feedback #x. Admins and Botmasters only.
