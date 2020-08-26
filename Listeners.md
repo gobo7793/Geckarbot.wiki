@@ -1,5 +1,5 @@
 # Reactions
-The Reactions subsystem allows for listening for reaction changes on a specific message.
+The Reaction listeners allow for listening for reaction changes on a specific message.
 
 ## Registering a reaction listener
 `bot.reaction_listener.register(message, coro, data=None)` registers the message `message` for reaction listening. If a reaction event occurs, `coro(event)` is called with `event` being a `BaseReactionEvent` (see below). `coro` is expected to be a coroutine.
@@ -58,3 +58,20 @@ When scheduling a job, the registering function returns a Job object. It has the
 
 ## Helper functions
 `subsystems.timers.timedict(year=[int], month=[int], monthday=[int], weekday=[int], hour=[int], minute=[int])` returns a timedict with the values you passed to it.
+
+# Direct Messages (DMs)
+The DM listener allows for listening to DMs from a specific user. It works very similar to the reaction listener.
+
+## Registering a DM listener
+To register a DM listener, call ```python bot.dm_listener.register(user, coro, data=None, blocking=False)```. The arguments are as follows:
+* `user` is the User whose DM channel you want to listen to.
+* `coro` is the coroutine that is called when a DM is received. It is expected to have the signature `coro(callback, message)`. `callback` is a `Callback` object (see below), `message` is a `Message` object.
+* `data` is an omittable opaque object that is passed to the callback coroutine within the `Callback` object.
+* `blocking` is a switch that allows you to register an exclusive listener. If this is set to `True`, no other DM listener can be registered on this user's DM channel until you free the channel. On the other hand, if a listener is already registered, this registration fails.
+
+The method returns a `Callback` object that is used to identify the listener. In error cases, the following exceptions are raised:
+* `RuntimeError` is raised if there already exists a blocking listener for this user's DMs.
+* `KeyError` is raised if a blocking listener is to be registered but there already is a (blocking or non-blocking) listener for `user`.
+
+## Unregistering / freeing a DM listener
+`callback.unregister()`
