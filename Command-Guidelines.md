@@ -16,7 +16,7 @@ Regardless of this, the general requirements of server administration still appl
 
 ## Deutsche Version
 
-Jedes Bot-Kommando muss folgende Richtlinien einhalten. Wenn es dies nicht tut, wird es entfernt.
+Jedes Bot-Kommando muss folgende Richtlinien einhalten, andernfalls wird es entfernt.
 
 Wenn jemand denkt, dass ein Kommando gegen die Richtlinen verstößt, sind die Serveradministration und/oder die Botentwickler zu kontaktieren. Entscheidungen der Serveradministration oder der Botentwickler können jederzeit und abhängig vom konkreten Fall auch geändert werden.
 
@@ -26,7 +26,7 @@ Wenn jemand denkt, dass ein Kommando gegen die Richtlinen verstößt, sind die S
 4. NFSW-Inhalte ausschließlich in als NSFW gekennzeichneten Channels oder in Spoiler-Tags mit entsprechender Trigger-Warnung
 5. Userspezifische Kommandos benötigen die Erlaubnis des jeweiligen Users
 6. Kommandos, bei denen ein User zufällig oder über CMD-Argumente betroffen sein kann, müssen die Blockierung von passiven CMD-Nutzungen unterstützen
-7. User müssen sich nicht rechtfertigen, wenn ein sie betreffendes Kommando nicht wollen.
+7. User müssen sich nicht rechtfertigen, wenn sie ein sie betreffendes Kommando nicht wollen.
 
 Ungedachtet dessen gelten weiterhin die generellen Anforderungen der Serveradministration (siehe [readme.md](https://github.com/gobo7793/Geckarbot/blob/master/README.md)):
 
