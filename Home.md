@@ -2,7 +2,7 @@
 
 The most important at first: The [discord.py Documentation](https://discordpy.readthedocs.io/en/latest/) and Stackoverflow are your best friends!
 
-### Currently available Plugins:
+### Some of currently available Plugins:
 - [Bot Management](Commands#Bot-Management): Basic bot management features
 - [Role Management](Role-Management-Plugin): Provides the bot role management and self-assignable roles via reactions
 - [DSC Plugin](Commands#DSC): DSC related commands and data
@@ -22,8 +22,10 @@ If you want to create a feature, please create a Issue and/or assign the Issue t
 All commands must be compliant to the [Command Guidelines](Command-Guidelines).
 
 - [Plugin and Config API](Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
-- [Listeners](Listeners): Listeners for Reaction handling and Timer scheduling
-- [Ignoring Subsystem](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
+- [Listeners](Listeners): Listeners for Reaction handling, Timer scheduling and DM handling
+- [Ignoring](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
+- [Presence Messages](User-defined-presence-messages): Manage status messages which are displayed in the user list
+- [Help Command](Modify-the-help-command): Providing data for `!help` command
 
 Note on our basic structure, that the bot provides a framework to create own plugins which are providing the bots features.
 
