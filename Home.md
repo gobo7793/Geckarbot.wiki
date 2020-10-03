@@ -21,7 +21,8 @@ If you want to create a feature, please create a Issue and/or assign the Issue t
 
 All commands must be compliant to the [Command Guidelines](Command-Guidelines).
 
-- [Plugin and Config API](Plugin-and-Config-API): Basic usage informations about the Plugin and Config API
+- [Plugin and Data API](Plugin-and-Data-API): Basic usage of Plugin and Data API
+- [Useful functions and information](Useful-functions-and-information): Some useful function and information for developing new bot features
 - [Listeners](Listeners): Listeners for Reaction handling, Timer scheduling and DM handling
 - [Ignoring](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
 - [Presence Messages](User-defined-presence-messages): Manage status messages which are displayed in the user list
