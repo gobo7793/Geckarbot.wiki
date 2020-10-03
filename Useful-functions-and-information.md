@@ -22,7 +22,6 @@ If you use `@bot.event()` it will overwrites the bot events which can cause prob
 - The author name is limited to 256 characters
 - In addition, the sum of all characters in an embed structure must not exceed 6000 characters
 - A bot can have 1 embed per message
-- A webhook can have 10 embeds per message
 
 ### [Mention and custom emoji format](https://www.reddit.com/r/discordapp/comments/bqmw4k/how_to_mention_voice_channel/)
 - User: `<!@ID>` or `<@ID>`
