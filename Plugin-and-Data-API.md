@@ -179,7 +179,7 @@ The `Lang` class also provides a emoji collection for the letter based emojis an
 
 ### Bot system configuration
 
-The general bot system configuration is accessible via the `Config` class. The general data is loaded from `config/geckarbot.json`:
+The general bot system configuration is accessible via the `Geckarbot` class which is available as `self.bot` in each class which inherits from `Configurable` like all plugins. The general data is loaded from `config/geckarbot.json`:
 
 ```json
 {
@@ -187,14 +187,16 @@ The general bot system configuration is accessible via the `Config` class. The g
     "SERVER_ID": 0,
     "CHAN_IDS": {
         "admin": 0,
-        "bot-interna": 0
+        "debug": 0,
+        "mod": 0
     },
     "ROLE_IDS": {
-        "admin": 0,
-        "botmaster": 0
+        "server_admin": 0,
+        "bot_admin": 0,
+        "mod": 0
     },
     "DEBUG_MODE": false,
-    "DEBUG_WHITELIST": [ ],
+    "DEBUG_USERS": [ ],
     "GOOGLE_API_KEY": "",
     "LANG": "de"
 }
@@ -203,26 +205,32 @@ The general bot system configuration is accessible via the `Config` class. The g
 The following keys are neccessary to use the bot:
 - `DISCORD_TOKEN`: The bot token provided from Discord to connect with the bot
 - `SERVER_ID`: The ID of the server to connect
-- `CHAN_IDS`: The IDs for channels on the server, important channels are:
-  - `admin`: The channel for admin log messages. Will only be used to output messages if ID is a valid channel ID for the server.
-  - `bot-interna`: The channel for output error messages. Will only be used to output messages if ID is a valid channel ID for the server.
+- `CHAN_IDS`: The IDs for general channels on the server:
+  - `admin`: The channel for server admin related log messages. Will only be used to output messages if ID is a valid channel ID for the server.
+  - `debug`: The channel for bot admin related (error) messages. Will only be used to output messages if ID is a valid channel ID for the server.
+  - `mod`: The channel for moderation related log messages. Will only be used to output messages if ID is a valid channel ID for the server.
 - `ROLE_IDS`: The IDs for roles on the server, important roles are:
-  - `admin`: The server admin role
-  - `botmaster`: The role for (main) bot manager
+  - `server_admin`: The server admin role
+  - `bot_admin`: The role for (main) bot manager/admin
+  - `mod`: The role for server/bot moderation role
 
-The `CHAN_IDS` and `ROLE_IDS` dictionaries can extended to provide extra channel features for plugins. The `Config()` attributes to get the general system configuration are named like in the json file, so you can access the server id via `Config().SERVER_ID` for example.
+The attributes to get the general system configuration are named like in the json file, so you can access the server id via `bot.SERVER_ID` for example.
 
-For fast access to some special channel and role IDs, there are following additional attributes provided by `Config`:
-- `DEBUG_CHAN_ID`: Channel ID for channel `bot-interna`
-- `ADMIN_ROLE_ID`: Role ID for role `admin`
-- `BOTMASTER_ROLE_ID`: Role ID for role `botmaster`
-- `FULL_ACCESS_ROLES`: List with role IDs for admin and botmaster
+For fast access to some special channel and role IDs, there are following additional attributes provided by the `Geckarbot` class and are also accessable using `Config()`:
+- `ADMIN_CHAN_ID`: Channel ID for channel `admin`
+- `DEBUG_CHAN_ID`: Channel ID for channel `debug`
+- `MOD_CHAN_ID`: Channel ID for channel `mod`
+- `SERVER_ADMIN_ROLE_ID`: Role ID for role `server_admin`
+- `BOT_ADMIN_ROLE_ID`: Role ID for role `bot_admin`
+- `MOD_ROLE_ID`: Role ID for role `mod`
+- `ADMIN_ROLES`: List with role IDs for server and bot admins
+- `MOD_ROLES`: List with role IDs for both admin roles and also the mod role
 
 For debugging purposes there are following configuration keys:
-- `DEBUG_MODE`: For debugging, if `true` print debug output like full exception trace to console instead of a shorter version to `bot-interna` channel
-- `DEBUG_WHITELIST`: Only affected if `DEBUG_MODE` is `true`, provides a list of the IDs of the only users, the bot should react
+- `DEBUG_MODE`: For debugging, if `true` print debug output like full exception trace to console instead of a shorter version to `debug` channel
+- `DEBUG_USERS`: Only affected if `DEBUG_MODE` is `true`, provides a list of the IDs of the users, the bot should react in debug mode
 
-If a plugin or command needs direct access to one of Google's APIs, the `GOOGLE_API_KEY` is necessary. A Key can be created at [Googles Dev Console](https://console.developers.google.com/apis/credentials) and must have access to the needed APIs like Google Sheets API. The API key can be used to get data only, for writing data OAuth credentials are neccessary.
+If a plugin or command needs direct access to one of Google's APIs, the `GOOGLE_API_KEY` is necessary. A Key can be created at [Googles Dev Console](https://console.developers.google.com/apis/credentials) and must have access to the needed APIs like Google Sheets API. The API key can be used to get data only. For writing data OAuth credentials using a service account are neccessary, which must be saved in `config/google_service_account.json`.
 
 To change the bots output language (as far as supported) the `LANG` key can be used to set the 2-letter language code like `en` or `de`.
 
