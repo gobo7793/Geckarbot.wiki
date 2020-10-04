@@ -214,6 +214,8 @@ The following keys are neccessary to use the bot:
   - `bot_admin`: The role for (main) bot manager/admin
   - `mod`: The role for server/bot moderation role
 
+Note, that the same channel or role ID can also be used for multiple channels or roles.
+
 The attributes to get the general system configuration are named like in the json file, so you can access the server id via `bot.SERVER_ID` for example.
 
 For fast access to some special channel and role IDs, there are following additional attributes provided by the `Geckarbot` class and are also accessable using `Config()`:
