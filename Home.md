@@ -13,11 +13,16 @@ The most important at first: The [discord.py Documentation](https://discordpy.re
 - [Testing/Debug Plugin](Commands#TestingDebug): Some testing and debug commands
 
 ### For developer:
-Please use Githubs Issue and Pull Request features. Only commit bugfixes or similar directly to master! For features, please use own branches and create a Pull Request to merge it into master.
+We have following branches:
+- Release branch for all releases, the release tags are based on this branch
+- Hotfixes can be created as own branch or (if they are small) directly commited into Release branch
+- Development branch as common development branch for all developer
+- Each developer can make own dev branches or feature branches
+- Pull Requests for new features are made into Development branch
+- Hotfixes must also be merged into Development branch
+- Before a release, the current Development branch will be merged into the release branch
 
-If you want to create a feature, please create a Issue and/or assign the Issue to yourself. 
-
-**After the Pull Request was confirmed, please add the new features to the current upcoming release notes draft and update the documentation in the wiki!**
+**After the Pull Request into Development branch is merged, please add the new features to the current upcoming release notes draft and update the documentation in the wiki!**
 
 All commands must be compliant to the [Command Guidelines](Command-Guidelines).
 
