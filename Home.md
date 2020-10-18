@@ -22,6 +22,8 @@ We have following branches:
 - Hotfixes must also be merged into Development branch
 - Before a release, the current Development branch will be merged into the release branch
 
+Before a Pull Request, made a rebase/merge based on the branch you want to merge into to your branch.
+
 **After the Pull Request into Development branch is merged, please add the new features to the current upcoming release notes draft and update the documentation in the wiki!**
 
 All commands must be compliant to the [Command Guidelines](Command-Guidelines).
