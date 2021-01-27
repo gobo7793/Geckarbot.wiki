@@ -129,13 +129,14 @@ To access the Config and Storage of a plugin, following methods can be used:
 - `save(plugin)`: Saves the data of the given plugin instance to json file.
 - `load(plugin)`: Loads the configuration of the given plugin instance from json file. If errors occured during loading, False will be returned and the default config for the plugin will be loaded. If configuration is successfully loaded, True will be returned, and None if plugin is not registered.
 
-Each plugin also has a resource directory in which additional resource files like pictures or music files can be stored. The directory is named `storage/<pluginname>/`. They can accessed like:
+### Resource Directory
+Each plugin also has a resource directory in which additional resource files like pictures or music files can be stored. The directory is named `resource/<pluginname>/`. They can accessed like:
 
 ```python
 file = discord.File(f"{Config.resource_dir(self)}/treecko.jpg")
 ```
 
-### Lang
+### Multilanguage support
 
 The Data API provides a language/string feature to get strings from a stringfile or string dictionary to output it for user in their language. The string file has to be provided as json in `lang/<pluginname>.json`. The basic structure contains the 2-digit-code of the provided language as keys and for each language a dictionary containing the actual strings:
 
@@ -198,7 +199,10 @@ The general bot system configuration is accessible via the `Geckarbot` class whi
     "DEBUG_MODE": false,
     "DEBUG_USERS": [ ],
     "GOOGLE_API_KEY": "",
-    "LANG": "de"
+    "LANG": "de",
+    "PLUGINS":{
+        "load": [],
+        "not_load": []
 }
 ```
 
@@ -235,6 +239,8 @@ For debugging purposes there are following configuration keys:
 If a plugin or command needs direct access to one of Google's APIs, the `GOOGLE_API_KEY` is necessary. A Key can be created at [Googles Dev Console](https://console.developers.google.com/apis/credentials) and must have access to the needed APIs like Google Sheets API. The API key can be used to get data only. For writing data OAuth credentials using a service account are neccessary, which must be saved in `config/google_service_account.json`.
 
 To change the bots output language (as far as supported) the `LANG` key can be used to set the 2-letter language code like `en` or `de`.
+
+To enable the loading of only specific plugins or disable it on bot startup, the lists in `PLUGINS` can be used. Boths lists have to be a list of strings of the names of the plugins, for example `mod` for the moderation plugin. All plugins listed in `load` will be loaded on startup, but no other plugins. If this list is empty, all available plugins will be loaded. To prevent loading plugins on bot startup, the list `not_load` can be used. Entries in the `not_load` list are overwriting entries in the `load` list, so if a plugin is listed in both lists, it won't be loaded on startup. Regardless of whether a plugin is loaded on startup or not, it can be always loaded or unloaded during runtime using the `!plugin` command. Note that this is for regular plugins only, core plugins, utils and subsystems can't be disabled and will be loaded on startup regardless of whether it is listed in one of the both lists.
 
 ## Tips, tricks and some notes
 
