@@ -7,6 +7,26 @@ For logging, you gan use the Python built-in logger, which logs all to command l
 
 All data which will be sended using these functions will also be logged to command line and log file. The channel IDs will be setted in the [geckarbot.json](Plugin-and-Data-API#bot-system-configuration) config file. Note that the message or embeds will be sended to the discord channels only if `bot.DEBUG_MODE` is `False` and the channel IDs are a valid ID for the server!
 
+## Exception handling
+You can throw Exceptions on everytime you want. For the most Exception types provided by the discord.py framework the `Geckarbot.on_command_error()` method provides an exception handling. Other no command related exceptions are catched by the `Geckarbot.on_error()` event. If `bot.DEBUG_MODE` is `True`, every Exception will be sended to the parents events, which outputs the Exception on the command line only. Otherwise the User gets an short description of the error, if the Exception is one of the most frequently Exceptions. For unknown Exceptions additional information like the stack trace will be sended to the debug channel.
+
+The handled Exceptions and their default output are:
+- `discord.ext.commands.CommandNotFound`: No output
+- `discord.ext.commands.DisabledCommand`: No output
+- `discord.ext.commands.MissingRole`: You don't have the required role for this command.
+- `discord.ext.commands.MissingAnyRole`: You don't have the required role for this command.
+- `discord.ext.commands.NoPrivateMessage`: Command can't be used in private messages.
+- `discord.ext.commands.CheckFailure`: Permission error.
+- `discord.ext.commands.MissingRequiredArgument`: Required argument missing: <argument>
+- `discord.ext.commands.TooManyArguments`: Too many arguments given.
+- `discord.ext.commands.BadArgument`: Argument don't have the required format: <argument>
+- `discord.ext.commands.UserInputError`: Argument error for argument: <argument>
+- `botutils.permchecks.WrongChannel`: Command can only be used in channel <channel>.
+- `subsystems.ignoring.UserBlockedCommand`: Notice that targetted user has blocked command
+- Any other Exception: Unknown error while executing command.
+
+Some Exceptions already provides some informations like the given argument, user or channel. Based on Pythons `Exception` class, every Exception can hold a `message`. If a message is given or the Exception type has an argument `user_message`, this message will be displayed to the User instead of the default message.
+
 ## General and misc information
 ### Register discord.py events
 Always use `@commands.Cog.listener()` in plugins to register event listener!
@@ -29,6 +49,7 @@ If you use `@bot.event()` it will overwrites the bot events which can cause prob
 - Roles: `<@&ID>`
 - Custom emojis: `<:name:ID>`
 - Animated custom emojis: `<a:name:ID>`
+
 The emoji ID can also be get using `!getemojiid <emoji>` command from debugger plugin (in format `:name:ID`)
 
 ## Howtos
