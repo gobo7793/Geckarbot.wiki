@@ -22,7 +22,7 @@ The handled Exceptions and their default output are:
 - `discord.ext.commands.BadArgument`: Argument don't have the required format: <argument>
 - `discord.ext.commands.UserInputError`: Argument error for argument: <argument>
 - `botutils.permchecks.WrongChannel`: Command can only be used in channel <channel>.
-- `subsystems.ignoring.UserBlockedCommand`: Notice that targetted user has blocked command
+- `subsystems.ignoring.UserBlockedCommand`: <User> has blocked the command <command>.
 - Any other Exception: Unknown error while executing command.
 
 Some Exceptions already provides some informations like the given argument, user or channel. Based on Pythons `Exception` class, every Exception can hold a `message`. If a message is given or the Exception type has an argument `user_message`, this message will be displayed to the User instead of the default message.
