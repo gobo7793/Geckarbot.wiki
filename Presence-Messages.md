@@ -4,7 +4,7 @@ The Presence Subsystem allows to add or remove presence messages which are displ
 
 `bot.presence.register(message, priority=PresencePriority.DEFAULT)` registers a message. All messages with priority `PresencePriority.DEFAULT` (for normal plugin messages) or `PresencePriority.LOW` (for user definied messages) are displayed periodically, with round robin switching after a few minutes. To register a message which should be displayed instantly, the `PresencePriority.HIGH` can be used and is useful for registering phases for games like `!werbinich`.
 
-User definied messages can also be registered and removed using the `!presence` command of the mod coreplugin.
+User definied messages can also be registered and removed using the `!presence` command of the mod coreplugin. For debug or error handling puroposes, the debug plugin provides some presence related commands to fully control the presence subsystem and its messages (for botadmins only).
 
 ## The PresenceMessage object
 
