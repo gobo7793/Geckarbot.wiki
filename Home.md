@@ -34,7 +34,7 @@ All commands must be compliant to the [Command Guidelines](Command-Guidelines).
 - [Useful functions and information](Useful-functions-and-information): Some useful function and information for developing new bot features
 - [Listeners](Listeners): Listeners for Reaction handling, Timer scheduling and DM handling
 - [Ignoring](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
-- [Presence Messages](User-defined-presence-messages): Manage status messages which are displayed in the user list
+- [Presence Messages](Presence-Messages): Manage status messages which are displayed in the user list
 - [Help Command](Modify-the-help-command): Providing data for `!help` command
 - [Liveticker](Liveticker-Subsystem]: Automatic liveticker handling for sport events like Bundesliga
 
