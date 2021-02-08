@@ -2,6 +2,8 @@
 
 The most important at first: The [discord.py Documentation](https://discordpy.readthedocs.io/en/latest/) and Stackoverflow are your best friends!
 
+If you want to setup the Geckarbot for first time, see the [Bot configuration](Bot-Configuration).
+
 ### Some of currently available Plugins:
 - [Bot Management](Commands#Bot-Management): Basic bot management features
 - [Role Management](Role-Management-Plugin): Provides the bot role management and self-assignable roles via reactions
@@ -10,13 +12,13 @@ The most important at first: The [discord.py Documentation](https://discordpy.re
 - [Kwiss Plugin](Commands#Kwiss): Provides a Quiz
 - [Misc Plugin](Commands#Misc): Miscellaneous commands
 - [Number Guessing Plugin](Commands#Number-Guessing): Provides a number guessing game
-- [Testing/Debug Plugin](Commands#TestingDebug): Some testing and debug commands
+For the full list, see [the plugin directory](https://github.com/gobo7793/Geckarbot/tree/development/plugins). Each plugin is namend after its .py file or subdirectory inside the plugin directory.
 
 ### For developer:
 We have following branches:
 - Release branch for all releases, the release tags are based on this branch
-- Hotfixes can be created as own branch or (if they are small) directly commited into Release branch
-- Development branch as common development branch for all developer
+- Hotfix branch for hotfixes for the current release, small Hotfixes could be commited directly, bigger please as regular Pull Request
+- Development branch as basic development branch for all developer
 - Each developer can make own dev branches or feature branches
 - Pull Requests for new features are made into Development branch
 - Hotfixes must also be merged into Development branch
@@ -34,6 +36,7 @@ All commands must be compliant to the [Command Guidelines](Command-Guidelines).
 - [Ignoring](Ignoring-Subsystem): Ignoring Subsystem to block users, commands and commands for specific users
 - [Presence Messages](User-defined-presence-messages): Manage status messages which are displayed in the user list
 - [Help Command](Modify-the-help-command): Providing data for `!help` command
+- [Liveticker](Liveticker-Subsystem]: Automatic liveticker handling for sport events like Bundesliga
 
 Note on our basic structure, that the bot provides a framework to create own plugins which are providing the bots features.
 
