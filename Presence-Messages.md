@@ -6,7 +6,7 @@ The Presence Subsystem allows to add or remove presence messages which are displ
 
 User definied messages can also be registered and removed using the `!presence` command of the mod coreplugin. For debug or error handling puroposes, the debug plugin provides some presence related commands to fully control the presence subsystem and its messages (for botadmins only).
 
-Attention: The Presence subsystem handles only the saving of LOW priority messages by itself! Messages with other priorities have to be handled by the Plugin and re-registered on Plugin startup!
+Attention: The Presence subsystem handles only the saving of LOW priority messages by itself! Messages with other priorities have to be handled by the Plugin and re-registered on Bot/Plugin startup!
 
 ## The PresenceMessage object
 
