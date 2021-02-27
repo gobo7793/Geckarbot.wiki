@@ -33,6 +33,11 @@ Always use `@commands.Cog.listener()` in plugins to register event listener!
 If you use `@bot.listen()` it will cause trouble on managing plugins like on errors during loading a plugin.
 If you use `@bot.event()` it will overwrites the bot events which can cause problems that commands are prevented from being executed.
 
+### Reactions and Bot-blocking Users
+If you want to add reactions to messages, **don't** use `message.add_reaction(emoji)`. If someone blocks the Bot using Discords blocking feature it will raise an Exception and the further command execution won't be performed. To add reactions to messages use instead `botutils.utils.add_reaction(message, emoji)` which handles if a User blocks the Bot. In that case it won't add the reaction to the given message, it will post the reaction as a seperate message.
+
+For other features like DMs the plugins which uses it have to handle by itself that nothing gets broken if someone blocks the bot!
+
 ### [Current embed limits](https://discordjs.guide/popular-topics/embeds.html#notes)
 - Embed titles are limited to 256 characters
 - Embed descriptions are limited to 2048 characters
