@@ -39,3 +39,10 @@ HelpCategory(name, description=str, order=CategoryOrder)
 * Override the coroutine `BasePlugin.command_help(self, ctx, command)` to handle a `help` for your commands command yourself. Raise `base.NotFound` to resume the default `help` handling.
 * Override the function `BasePlugin.command_help_string(self, command)` to return a short help string that is determined at runtime (e.g. for localization). For `help` purposes, this overrides `Command.help`.
 * Override the function `BasePlugin.command_description_string(self, command)` to return a detailed description string that is determined at runtime (e.g. for localization). For `help` purposes, this overrides `Command.description`.
+
+## Manually display help
+To display the help message for a command manually (e.g. if the usage was incorrect), use
+
+`await self.bot.helpsys.cmd_help(ctx, self, ctx.command)`
+
+from within your command.
