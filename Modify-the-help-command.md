@@ -1,5 +1,6 @@
 ## Plugin Category
 If the `help` command is executed without arguments, it displays the available categories. To set the category of your plugin, you need to specify the category at registering time:
+
 ```bot.register(plugin, category=cat, category_desc=desc)```
 
 `category` can be a string, an instance of `subsystems.help.DefaultCategories` or an instance of `subsystems.help.HelpCategory`.
