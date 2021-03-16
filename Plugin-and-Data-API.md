@@ -43,10 +43,12 @@ class Plugin(BasePlugin, name="Testplugin"):
 The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It also inherits from `Configurable` which provides following attributes and functions:
 
 - `self.bot`: The bot object which is needed for various discord.py functions.
-- `self.can_reload`: Defines if the plugin config and storage can be safely reloaded via the command `!reload <plugin>`. Defaults to false.
+- `self.can_configdump`: Defines if the `!configdump` command is allowed to print the config data of the plugin, e.g. if the config contains login credentials.
+- `self.dump_except_keys`: Defines a List[str] of top level keys in the Config or Storage of the plugin which won't be printed using `!configdump` or `!storagedump` commands, e.g. for keys which are containing login credentials.
 - `default_config(self)`: Provides a default configuration if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
 - `default_storage(self)`: Provides a default storage if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
-- `get_lang(self)`: Can be used to provide a lang dictionary instead of a lang file, see [Lang](#Lang).
+- `get_lang(self)`: Can be used to provide a lang dictionary instead of a lang file, see [Multilanguage support](#Multilanguage support).
+- `get_lang_code(self)`: Override this to use a specific language code for the plugin, e.g. if the plugin is only available in one language.
 - `get_name(self)`: Returns the human-readable plugin name
 - `get_configurable_type(self)`: Returns the `ConfigurableType` like `PLUGIN`, `SUBSYSTEM` or `COREPLUGIN`.
 
@@ -55,7 +57,9 @@ The `BasePlugin` class itself provides following function:
 - `shutdown(self)`: Coroutine that is called when the bot or the plugin is shutting down. If a plugin have cleanup things to do on shutdown, do it here.
 - `command_help(self, ctx, command)`: This coroutine is called when a `!help` command is executed that concerns a command that originated from this plugin. Override this to handle help commands yourself. If you want to resume the default help command handling, raise `base.NotFound`.
 - `command_help_string(self, command)`: Override this method to return a custom help string for command `command` that is determined at runtime (e.g. for localization).
-- `command_description_string(self, command)`: Override this method to return a custom description string for command `command` that is determined at runtime (e.g. for localization).
+- `command_description(self, command)`: Override this method to return a custom description string for command `command` that is determined at runtime (e.g. for localization).
+- `command_usage(self, command)`: Override this method to return a custom usage string for command `command` that is determined at runtime (e.g. for localization).
+- `sort_commands(self, ctx, command, subcommands)`: Override to sort the subcommands of `command` yourself for displaying in help command.
 
 The Plugin API creates the neccessary instances and gives the bot instance to instantiate the Cog. The Plugin must register itself via `bot.register(self)`. The register process has following states:
 
@@ -115,7 +119,7 @@ The Data API provides configuration, storage and language/string management for 
 
 The configuration or storage for a plugin is provided as dictionaries, so the raw data provided by the Data API has to be converted by the plugin itself if needed on saving/loading.
 
-The Data API inside the module `conf` provides two classes for saving the plugins configuration:
+The Data API inside the module `data` provides two classes for saving the plugins configuration:
 
 - `Config` for general plugin config
 - `Storage` for data which will be created by the plugin during runtime
@@ -138,15 +142,15 @@ file = discord.File(f"{Config.resource_dir(self)}/treecko.jpg")
 
 ### Multilanguage support
 
-The Data API provides a language/string feature to get strings from a stringfile or string dictionary to output it for user in their language. The string file has to be provided as json in `lang/<pluginname>.json`. The basic structure contains the 2-digit-code of the provided language as keys and for each language a dictionary containing the actual strings:
+The Data API provides a language/string feature to get strings from a stringfile or string dictionary to output it for user in their language. The string file has to be provided as json in `lang/<pluginname>.json`. The basic structure contains the localization code of the provided language as keys and for each language a dictionary containing the actual strings:
 
 ```json
 {
-  "en": {
+  "en_US": {
     "bully_msg": "{} is bulling us :frowning:",
     "bully_msg_self": "I bully you :slight_smile:"
   },
-  "de": {
+  "de_DE": {
     "bully_msg": "{} mobbt uns :frowning:",
     "bully_msg_self": "Ich mobbe euch :slight_smile:"
   }
@@ -167,7 +171,7 @@ If the lang file is provied for example as python dictionary, it must have the s
 
 As you can see, you can use place holder for pythons `str.format()` function. All additional arguments which will be give via `*args` to the `Lang.lang()` method will be used to insert it using `str.format()`.
 
-To decide the output language, first the language code in `Config.LANGUAGE_CODE` will be used, and if this language doesn't contain the `str_name`, the english (`en`) string will be used. If the corresponding string can't be found, the `str_name` itself will be returned.
+To decide the output language, first the language code in `Config.LANGUAGE_CODE` will be used, and if this language doesn't contain the `str_name`, the english (`en_US`) string will be used. If the corresponding string can't be found, the `str_name` itself will be returned. If instead `None` should returned, use `Lang.lang_no_failsafe()`.
 
 ### Emoji collection
 
