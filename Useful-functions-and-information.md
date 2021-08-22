@@ -38,7 +38,7 @@ If you want to add reactions to messages, **don't** use `message.add_reaction(em
 
 For other features like DMs the plugins which uses it have to handle by itself that nothing gets broken if someone blocks the bot!
 
-### [Current embed limits](https://discordjs.guide/popular-topics/embeds.html#notes)
+### [Current embed limits](https://discord.com/developers/docs/resources/channel#embed-limits)
 - Embed titles are limited to 256 characters
 - Embed descriptions are limited to 2048 characters
 - There can be up to 25 fields
