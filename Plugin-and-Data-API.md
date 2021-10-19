@@ -26,23 +26,23 @@ When the bot is starting, the following things happens in this order:
 6. Start Bot including connecting to discord server
 7. Load plugins
 
-### Provide and load a plugin
+### Plugin boilerplate
 
-To provide a plugin, its module file has to be saved in the `plugins` directory. Inside the module, a class `Plugin` which inherits from `base.BasePlugin` must be defined with the following `__init__` function:
+A plugin's file has to be saved in the `plugins` directory. Inside the module, a class `Plugin` which inherits from `base.BasePlugin` must be defined with the following `__init__` function:
 
 ```python
-from base import BasePlugin
+from base.configurable import BasePlugin
+from base.data import Config
 
 class Plugin(BasePlugin, name="Testplugin"):
 
-    def __init__(self, bot):
-        super().__init__(bot)
-        bot.register(self)
+    def __init__(self):
+        super().__init__()
+        Config().bot.register(self)
 ```
 
 The `BasePlugin` class defines the Plugin class as a discord.py Cog which can define commands for the bot. It also inherits from `Configurable` which provides following attributes and functions:
 
-- `self.bot`: The bot object which is needed for various discord.py functions.
 - `self.can_configdump`: Defines if the `!configdump` command is allowed to print the config data of the plugin, e.g. if the config contains login credentials.
 - `self.dump_except_keys`: Defines a List[str] of top level keys in the Config or Storage of the plugin which won't be printed using `!configdump` or `!storagedump` commands, e.g. for keys which are containing login credentials.
 - `default_config(self)`: Provides a default configuration if the plugins configuration can't be loaded. Returns an empty dictionary if not overwritten by the plugin.
@@ -74,10 +74,13 @@ More information about Cogs can be found at [discord.py Documentation](https://d
 Core plugins are allowed to provide some extra features for other plugins and the bot itself. If some registration functions needs data which the bot can access after connecting to a server only, the registration can't be done directly in the `__init__()` function, but via the `on_ready()` event listeners:
 
 ```python
+from base.configurable import BasePlugin
+from base.data import Config
+
 class Plugin(BasePlugin, name="Testplugin"):
-    def __init__(self, bot):
-        super().__init__(bot)
-        bot.register(self)
+    def __init__(self):
+        super().__init__()
+        Config().bot.register(self)
 
         @bot.listen()
         async def on_ready():
@@ -94,12 +97,13 @@ Since core plugins also inherits from BasePlugin they have to overwrite the `get
 Subsystems are core features provided by the bot itself. To create a subsystem, the subsystem class must be inherit by `base.BaseSubsystem`, which also inherits all attributes and functions from `Configurable`:
 
 ```python
-from base import BaseSubsystem
+from base.configurable import BaseSubsystem
+from base.data import Config
 
 class Ignoring(BaseSubsystem):
-    def __init__(self, bot):
-        super().__init__(bot)
-        bot.plugins.append(ConfigurableContainer(self))
+    def __init__(self):
+        super().__init__()
+        Config().bot.plugins.append(ConfigurableContainer(self))
 ```
 
 If a subsystem has a config or a storage that is needed to manage by the Data API it has to create a `ConfigurableContainer` object and append it to the bots plugin list by itself.
